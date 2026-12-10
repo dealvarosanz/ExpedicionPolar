@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Video from '../Video.astro';
 import Idioma from '../Idioma.astro';
-import { tira, proyectos, expediciones, equipo, equipoMini } from '../../data/home.js';
+import { tira, proyectos, expediciones, equipo } from '../../data/home.js';
 
 interface Props { lang?: 'es' | 'en' }
 const { lang = 'es' } = Astro.props;
@@ -150,15 +150,6 @@ const fotosTira = [...tira, ...tira];
           </div>
         ))}
       </div>
-      <div class="filas mini">
-        {equipoMini.map((fila) => (
-          <div class="fila">
-            {fila.map((e) => (
-              <img src={`/img/home/equipo/mini/${e.f}.webp`} alt={alt(e)} width={e.w} height={e.h} loading="lazy" style={`flex: ${(e.w / e.h).toFixed(4)} 1 0; aspect-ratio: ${e.w} / ${e.h}`}>
-            ))}
-          </div>
-        ))}
-      </div>
     </div>
   </section>
 
@@ -217,8 +208,6 @@ const fotosTira = [...tira, ...tira];
   .filas { margin-top: 64px; display: flex; flex-direction: column; gap: 10px; }
   .fila { display: flex; gap: 10px; }
   .fila img { height: auto; min-width: 0; object-fit: cover; }
-  .filas.mini { margin: 10px 0 0 auto; width: 58%; gap: 6px; }
-  .filas.mini .fila { gap: 6px; }
   .mail { display: block; text-decoration: none; font-size: clamp(44px, 9.6vw, 150px); overflow-wrap: anywhere; }
   .mail:hover { color: var(--naranja); }
   .pie { padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
@@ -241,6 +230,5 @@ const fotosTira = [...tira, ...tira];
     .filas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .fila { display: contents; }
     .fila img { aspect-ratio: 4 / 5 !important; width: 100%; }
-    .filas.mini { width: 100%; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
   }
 </style>

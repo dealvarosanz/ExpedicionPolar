@@ -4,6 +4,7 @@ import Video from '../Video.astro';
 import Mapa from '../Mapa.astro';
 import Perfil from '../Perfil.astro';
 import Idioma from '../Idioma.astro';
+import { equipoPortilla } from '../../data/portilla.js';
 
 interface Props { lang?: 'es' | 'en' }
 const { lang = 'es' } = Astro.props;
@@ -219,6 +220,15 @@ const ES = '/projects/ramonportilla/', EN = '/en/projects/ramonportilla/';
         <p class="txt" style="grid-column: 5 / span 4; margin-top: 0">{en ? <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Laia Gil · Director of photography</span>An athlete, used to filming where cold, altitude and fatigue make things hard for the camera.</Fragment> : <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Laia Gil · Dirección de fotografía</span>Deportista, acostumbrada a rodar donde el frío, la altitud y el cansancio se lo ponen difícil a la cámara.</Fragment>}</p>
         <p class="txt" style="grid-column: 9 / span 4; margin-top: 0">{en ? <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Juan Sisto · Specialist camera and stills</span>Twenty-five years filming together in the most extreme places on the planet. He was the protagonist of <em>Horizonte Norte</em>, from Chile to Alaska by bike.</Fragment> : <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Juan Sisto · Cámara especialista y foto fija</span>Veinticinco años rodando juntos en los lugares más extremos del planeta. Fue el protagonista de <em>Horizonte Norte</em>, de Chile a Alaska en bicicleta.</Fragment>}</p>
       </div>
+      <div class="eq-fotos">
+        {equipoPortilla.map((fila) => (
+          <div class="eq-fila">
+            {fila.map((e) => (
+              <img src={`/img/portilla/equipo/${e.f}.webp`} alt={en ? e.alt_en : e.alt} width={e.w} height={e.h} loading="lazy" style={`flex: ${(e.w / e.h).toFixed(4)} 1 0; aspect-ratio: ${e.w} / ${e.h}`}>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -241,6 +251,9 @@ const ES = '/projects/ramonportilla/', EN = '/en/projects/ramonportilla/';
 </Base>
 
 <style>
+  .eq-fotos { margin-top: 72px; display: flex; flex-direction: column; gap: 8px; }
+  .eq-fila { display: flex; gap: 8px; }
+  .eq-fila img { height: auto; min-width: 0; object-fit: cover; }
   .cumbres { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
   .cumbres > div { border-top: 1px solid currentColor; padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
   .cumbres b { font-family: 'Big Shoulders', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(20px, 1.9vw, 28px); line-height: 1; filter: url(#tinta); }
@@ -262,5 +275,8 @@ const ES = '/projects/ramonportilla/', EN = '/en/projects/ramonportilla/';
     div[style*="gap: 14px 28px"] { grid-template-columns: 1fr !important; row-gap: 2px !important; }
     div[style*="gap: 14px 28px"] > .mono { padding-top: 14px !important; }
     h1.big span[style*="padding-left"] { padding-left: 0 !important; }
+    .eq-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 48px; }
+    .eq-fila { display: contents; }
+    .eq-fila img { aspect-ratio: 4 / 5 !important; width: 100%; }
   }
 </style>
