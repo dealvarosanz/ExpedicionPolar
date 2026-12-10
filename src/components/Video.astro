@@ -1,0 +1,10 @@
+---
+interface Props { id: string; img: string; alt: string; label: string; }
+const { id, img, alt, label } = Astro.props;
+---
+<div class="video">
+  <button type="button" data-vimeo={id} aria-label={label}>
+    <img src={img} alt={alt} loading="lazy">
+    <span class="play" aria-hidden="true"><svg width="24" height="28" viewBox="0 0 28 32"><path d="M2 2 L26 16 L2 30 Z" fill="#101820"/></svg></span>
+  </button>
+</div>

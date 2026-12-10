@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Las páginas de /projects son privadas: no se indexan
+[[headers]]
+  for = "/projects/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/en/projects/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

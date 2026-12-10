@@ -1,0 +1,41 @@
+---
+// Mapa orientativo: trazos en SVG (public/img/portilla) y textos encima en HTML,
+// colocados en coordenadas del viewBox de 1440 × 720.
+interface Etiqueta { x: number; y: number; t: string; sub?: string; lado?: 'izq' | 'der' | 'arriba' | 'abajo'; menor?: boolean; color?: string }
+interface Props { src: string; alt: string; etiquetas: Etiqueta[]; pie: string }
+const { src, alt, etiquetas, pie } = Astro.props;
+---
+<figure class="mapa">
+  <div class="lienzo">
+    <img src={src} alt={alt} loading="lazy" width="1440" height="720">
+    {etiquetas.map((e) => (
+      <span class={`et ${e.lado ?? 'der'} ${e.menor ? 'menor' : ''}`} style={`left: ${(e.x / 1440 * 100).toFixed(2)}%; top: ${(e.y / 720 * 100).toFixed(2)}%;${e.color ? ` color: ${e.color};` : ''}`}>
+        <b>{e.t}</b>{e.sub && <i>{e.sub}</i>}
+      </span>
+    ))}
+  </div>
+  <figcaption class="mono">{pie}</figcaption>
+</figure>
+
+<style>
+  .mapa { margin: 0; }
+  .lienzo { position: relative; aspect-ratio: 2 / 1; }
+  .lienzo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .et { position: absolute; font-family: 'Space Mono', monospace; font-size: 11px; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; color: #101820; white-space: nowrap; pointer-events: none; }
+  .et b { font-weight: 700; display: block; }
+  .et i { font-style: normal; display: block; opacity: .75; }
+  .et.der { transform: translate(16px, -50%); }
+  .et.izq { transform: translate(calc(-100% - 16px), -50%); text-align: right; }
+  .et.arriba { transform: translate(-50%, calc(-100% - 16px)); text-align: center; }
+  .et.abajo { transform: translate(-50%, 16px); text-align: center; }
+  figcaption { margin-top: 10px; }
+  @media (max-width: 760px) {
+    .lienzo { aspect-ratio: 2 / 1; }
+    .et { font-size: 8px; }
+    .et.der { transform: translate(9px, -50%); }
+    .et.izq { transform: translate(calc(-100% - 9px), -50%); }
+    .et.arriba { transform: translate(-50%, calc(-100% - 9px)); }
+    .et.abajo { transform: translate(-50%, 9px); }
+    .et.menor, .et i { display: none; }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+// Perfil de altitud orientativo: puntos con distancia relativa (0 a 1) y altitud en metros.
+interface Props { puntos: [number, number, string][]; pie: string; lang?: 'es' | 'en' }
+const { puntos, pie, lang = 'es' } = Astro.props;
+const min = 2300, max = 4800;
+const miles = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : '.');
+const y = (a: number) => 100 - ((a - min) / (max - min)) * 100;
+const d = puntos.map(([t, a], i) => `${i ? 'L' : 'M'}${(t * 1000).toFixed(1)},${y(a).toFixed(1)}`).join('');
+---
+<figure class="perfil">
+  <div class="caja">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d={`${d}L1000,100L0,100Z`} fill="#101820" fill-opacity=".08" />
+      <path d={d} fill="none" stroke="#FE8D48" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+    </svg>
+    {puntos.map(([t, a, n], i) => (
+      <span class="pt" style={`left: ${t * 100}%; top: ${y(a)}%`}>
+        <i></i><b class={i === puntos.length - 1 ? 'fin' : i === 0 ? 'ini' : ''}>{n}<br>{miles(a)} m</b>
+      </span>
+    ))}
+  </div>
+  <figcaption class="mono">{pie}</figcaption>
+</figure>
+
+<style>
+  .perfil { margin: 0; }
+  .caja { position: relative; height: 160px; margin-top: 20px; border-bottom: 1px solid rgba(16,24,32,.4); }
+  .caja svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pt { position: absolute; }
+  .pt i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #A3C7D2; border: 2.5px solid #FE8D48; box-sizing: border-box; }
+  .pt b { position: absolute; bottom: 12px; left: 0; transform: translateX(-50%); font-family: 'Space Mono', monospace; font-weight: 400; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-align: center; line-height: 1.25; }
+  .pt b.ini { transform: none; text-align: left; }
+  .pt b.fin { transform: translateX(-100%); text-align: right; bottom: auto; top: 10px; }
+  figcaption { margin-top: 10px; }
+  @media (max-width: 760px) { .pt b { font-size: 8px; } .caja { height: 110px; } }
+</style>

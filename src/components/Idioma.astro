@@ -1,0 +1,17 @@
+---
+// Selector de idioma: solo castellano e inglés.
+interface Props { lang: 'es' | 'en'; es: string; en: string; claro?: boolean }
+const { lang, es, en, claro = false } = Astro.props;
+---
+<nav class={`idioma mono ${claro ? 'claro' : ''}`} aria-label={lang === 'en' ? 'Language' : 'Idioma'}>
+  <a href={es} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
+  <span aria-hidden="true">/</span>
+  <a href={en} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+</nav>
+
+<style>
+  .idioma { display: inline-flex; gap: 6px; align-items: baseline; white-space: nowrap; }
+  .idioma a { text-decoration: none; opacity: .55; }
+  .idioma a:hover { opacity: 1; }
+  .idioma a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+</style>

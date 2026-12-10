@@ -1,0 +1,246 @@
+---
+import Base from '../../layouts/Base.astro';
+import Video from '../Video.astro';
+import Idioma from '../Idioma.astro';
+import { tira, proyectos, expediciones, equipo, equipoMini } from '../../data/home.js';
+
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const alt = (x: { alt: string; alt_en?: string }) => (en && x.alt_en) || x.alt;
+
+// Tira de fotos: avanza una foto cada 4 segundos y vuelve a empezar sin corte.
+const H = 26, G = 1;
+const anchos = tira.map((t) => +(H * t.w / t.h).toFixed(3));
+const offs = [0];
+anchos.forEach((w) => offs.push(+(offs[offs.length - 1] + w + G).toFixed(3)));
+const N = tira.length, paso = 100 / N;
+const ease = 'animation-timing-function:cubic-bezier(.65,0,.35,1);';
+const kf = tira.map((_, k) => `${(k * paso).toFixed(3)}%,${(k * paso + paso * 0.8).toFixed(3)}%{${ease}transform:translateX(calc(var(--u) * -${offs[k]}))}`).join('')
+  + `100%{transform:translateX(calc(var(--u) * -${offs[N]}))}`;
+const tiraCss = `@keyframes tira{${kf}}.tira{animation:tira ${N * 4}s linear infinite}`;
+const fotosTira = [...tira, ...tira];
+---
+<Base lang={lang} es="/" en="/en/" title={en ? 'Expedición Polar — film, photography, documentaries' : 'Expedición Polar — cine, fotografía, documentales'} description={en ? 'A collective of directors, cinematographers, photographers and creators of audiovisual worlds who learned to see in the mountains.' : 'Colectivo de directores, directores de fotografía, fotógrafos y creadores de universos audiovisuales que aprendimos a mirar en la montaña.'}>
+<style set:html={tiraCss}></style>
+<main>
+
+  <!-- PORTADA -->
+  <section class="band portada">
+    <div class="wrap" style="padding-top: 28px">
+      <div class="mono top centro"><span>{en ? <Fragment>Audiovisual collective</Fragment> : <Fragment>Colectivo audiovisual</Fragment>}</span><Idioma lang={lang} es="/" en="/en/" /></div>
+      <h1 class="logo">
+        <img src="/img/logo/linea1.webp" alt="Expedición" width="2400" height="590">
+        <span class="l2">
+          <img src="/img/logo/linea2.webp" alt="Polar" width="2400" height="522">
+          <span class="tuck">
+            <span class="mono">{en ? <Fragment>What binds us</Fragment> : <Fragment>Lo que nos une</Fragment>}</span>
+            <span class="tuck-t">{en ? <Fragment>The wild: cold that lasts for minutes, people who live where the map goes blank, the stories that keep us warm.</Fragment> : <Fragment>Lo salvaje: el frío que dura minutos, personas que viven donde el mapa se queda en blanco, las historias que nos dan calor.</Fragment>}</span>
+          </span>
+        </span>
+      </h1>
+      {en ? (
+        <p class="big somos">
+          <span>We are a collective<span class="cap">Film<br>directors</span></span>
+          <span>of directors, cinematographers,</span>
+          <span>photographers and creators</span>
+          <span class="in">of audiovisual worlds<span class="cap">From the<br>mountains</span></span>
+          <span class="in">who learned to see</span>
+          <span class="in">in the mountains.</span>
+        </p>
+      ) : (
+      <p class="big somos">
+        <span>Somos un colectivo<span class="cap">Directores<br>de cine</span></span>
+        <span>de directores, directores de fotografía,</span>
+        <span>fotógrafos y creadores</span>
+        <span class="in">de universos audiovisuales<span class="cap">Desde la<br>montaña</span></span>
+        <span class="in">que aprendimos a mirar</span>
+        <span class="in">en la montaña.</span>
+      </p>
+      )}
+    </div>
+
+    <div class="tira-v" aria-label={en ? 'Photographs from our journeys' : 'Fotografías de nuestros viajes'}>
+      <div class="tira">
+        {fotosTira.map((t, i) => (
+          <img src={`/img/tira/${t.f}.webp`} alt={i < N ? alt(t) : ''} aria-hidden={i >= N ? 'true' : undefined} style={`width: calc(var(--u) * ${anchos[i % N]})`} loading={i < 4 ? 'eager' : 'lazy'}>
+        ))}
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="big lema">
+        {en ? <div>Our gaze<span class="cap">Manifesto</span><br>always set to<br>the Northwest</div> : <div>La mirada<span class="cap">Manifiesto</span><br>siempre en<br>el Noroeste</div>}
+        <div class="der">{en ? <Fragment>Film<br>photography<br>documentaries</Fragment> : <Fragment>Cine<br>fotografía<br>documentales</Fragment>}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFIESTO -->
+  <section class="band hielo">
+    <img class="topo" src="/img/home/topo_noche.webp" alt="" aria-hidden="true" style="opacity: .16">
+    <div class="wrap" style="padding-top: 64px; padding-bottom: 96px">
+      <div class="g12 manif">
+        <p class="txt c1-4">{en ? <Fragment>Our ground is extreme situations. Blizzards, altitude, ice, days without signal: that is where we work best.</Fragment> : <Fragment>Nuestro terreno son las situaciones extremas. Ventisca, altitud, hielo, días sin cobertura: ahí es donde mejor trabajamos.</Fragment>}</p>
+        <p class="txt c7-4" style="margin-top: 120px">{en ? <Fragment>We believe in classic storytelling, in the story weighing more than the effect. Truth, honesty and respect for places and for the people who live in them are our guiding principles.</Fragment> : <Fragment>Creemos en la narrativa clásica, en que la historia pesa más que el efecto. La verdad, la honestidad y el respeto por los lugares y por quienes los habitan son nuestra máxima.</Fragment>}</p>
+        <p class="txt c3-4">{en ? <Fragment>We are romantics in the purest sense of the word: someone who stands before a landscape that overwhelms them, feels small and, even so, keeps on walking.</Fragment> : <Fragment>Somos románticos en el sentido más puro de la palabra: el de quien se planta ante un paisaje que le supera, se siente pequeño y, aun así, sigue caminando.</Fragment>}</p>
+        <p class="txt c9-4" style="margin-top: 60px">{en ? <Fragment>We work with agencies, production companies and direct clients, and we adapt to any kind of production: from a two-person crew on a glacier to a full-scale shoot.</Fragment> : <Fragment>Trabajamos con agencias, productoras y clientes finales, y nos adaptamos a cualquier tipo de producción: de un equipo de dos personas en un glaciar a un rodaje completo.</Fragment>}</p>
+      </div>
+    </div>
+    <img src="/img/home/amadablam_bc.webp" alt={en ? 'Snowy camp below the mountains, Ama Dablam base camp, Nepal' : 'Campamento nevado bajo las montañas, campo base del Ama Dablam, Nepal'} class="bleed" loading="lazy">
+    <div class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+      {en ? <p class="big cada">Every project<span class="cap" style="display:inline-block">Always</span> is an expedition.<span class="in">And they all begin the same way: someone looks north and decides to go.</span></p> : <p class="big cada">Cada proyecto<span class="cap" style="display:inline-block">Siempre</span> es una expedición.<span class="in">Y todas empiezan igual: alguien mira al norte y decide salir.</span></p>}
+    </div>
+  </section>
+
+  <!-- ORIGEN -->
+  <section class="band naranja origen">
+    <div class="big cinta">
+      <div style="margin-left: -6%">{en ? <Fragment>Born on foot · born on foot</Fragment> : <Fragment>Nació caminando · nació caminando</Fragment>}</div>
+      <div style="margin-left: -22%">{en ? <Fragment>Fifteen years of journeys · fifteen years</Fragment> : <Fragment>Quince años de viajes · quince años</Fragment>}</div>
+    </div>
+    <div class="wrap">
+      <div class="g12" style="margin-top: 56px">
+        <p class="txt c1-5 lead">{en ? <Fragment>For fifteen years, Expedición Polar was the starting point of more than 120 journeys around the world, with hundreds of people. Photography trips that were never only about photography: we were looking for inspiration, connection between people and a bond with nature that goes beyond the shot. That is where we come from, and it is what we bring to every shoot.</Fragment> : <Fragment>Durante quince años, Expedición Polar ha sido el origen de más de 120 viajes por todo el mundo, con cientos de personas. Viajes fotográficos que nunca fueron solo fotografía: buscábamos inspiración, conexión entre personas y un vínculo con la naturaleza que va más allá del disparo. De ahí venimos, y eso llevamos a cada rodaje.</Fragment>}</p>
+      </div>
+      <div class="expes">
+        {expediciones.map((e) => (
+          <img src={`/img/home/expediciones/${e.f}.webp`} alt={alt(e)} width={e.w} height={e.h} loading="lazy">
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="band noche">
+    <img class="topo" src="/img/home/topo_hielo.webp" alt="" aria-hidden="true" style="opacity: .12">
+    <div class="wrap proyectos">
+      <div class="mono rule"><span>{en ? <Fragment>Projects</Fragment> : <Fragment>Proyectos</Fragment>}</span><span>{en ? <Fragment>Produced by Expedición Polar</Fragment> : <Fragment>Una producción de Expedición Polar</Fragment>}</span></div>
+      {proyectos.map((p) => (
+        <article class={`pr ${p.lado}`}>
+          <h2 class="big pr-t">
+            {p.lado === 'der' && <span class="cap" style="color: var(--hielo); margin-right: .5em">{p.cap[0]}<br>{p.cap[1]}</span>}
+            {p.titulo.map((l, i) => <span class={i === 1 && p.lado === 'izq' && p.titulo.length > 1 ? 'in' : ''}>{l}{i === 0 && p.lado === 'izq' && <span class="cap" style="color: var(--hielo)">{p.cap[0]}<br>{p.cap[1]}</span>}</span>)}
+          </h2>
+          <div class="pr-b">
+            <div class="pr-v" style={p.lado === 'izq' ? `margin-left: ${p.margen}%` : `margin-right: ${p.margen}%`}>
+              <Video id={p.vimeo} img={`/img/proyectos/${p.img}.webp`} alt={en ? p.alt_en : p.alt} label={`${en ? 'Watch' : 'Ver'} ${p.titulo.join(' ')}`} />
+            </div>
+            <p class="txt pr-p"><span class="mono" style="display: block; margin-bottom: 8px">{en ? p.kicker_en : p.kicker}</span>{en ? p.texto_en : p.texto}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- EL EQUIPO -->
+  <section class="band equipo">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <h2 class="big eq-t">{en ? <Fragment>The team</Fragment> : <Fragment>El equipo</Fragment>}<span class="cap">{en ? <Fragment>Twenty years<br>filming together</Fragment> : <Fragment>Veinte años<br>rodando juntos</Fragment>}</span></h2>
+      <div class="g12" style="margin-top: 40px">
+        <p class="txt lead c1-6">{en ? <Fragment>We are a group of people who have been working together on projects in nature for twenty years.</Fragment> : <Fragment>Somos un grupo de personas que llevamos veinte años colaborando en proyectos en la naturaleza.</Fragment>}</p>
+        <p class="txt c8-4" style="margin-top: 0">{en ? <Fragment>Some people come and some go, but at some point we all meet again in a tent or around a fire, to brief the next day of shooting.</Fragment> : <Fragment>Hay quien entra y quien sale, pero en algún momento todos volvemos a coincidir en una tienda de campaña o alrededor de un fuego, para hacer el briefing del rodaje de la siguiente jornada.</Fragment>}</p>
+      </div>
+      <div class="filas">
+        {equipo.map((fila) => (
+          <div class="fila">
+            {fila.map((e) => (
+              <img src={`/img/home/equipo/${e.f}.webp`} alt={alt(e)} width={e.w} height={e.h} loading="lazy" style={`flex: ${(e.w / e.h).toFixed(4)} 1 0; aspect-ratio: ${e.w} / ${e.h}`}>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="filas mini">
+        {equipoMini.map((fila) => (
+          <div class="fila">
+            {fila.map((e) => (
+              <img src={`/img/home/equipo/mini/${e.f}.webp`} alt={alt(e)} width={e.w} height={e.h} loading="lazy" style={`flex: ${(e.w / e.h).toFixed(4)} 1 0; aspect-ratio: ${e.w} / ${e.h}`}>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="band hielo">
+    <div class="wrap" style="padding-top: 72px; padding-bottom: 80px">
+      <div class="mono top" style="margin-bottom: 18px"><span>{en ? <Fragment>Contact</Fragment> : <Fragment>Contacto</Fragment>}</span><span>Expedición Polar SL</span></div>
+      <a class="big mail" href="mailto:hola@expedicionpolar.com">hola@<br><span style="padding-left: 14%; display: inline">expedicion</span><br><span style="padding-left: 40%; display: inline">polar.com</span></a>
+    </div>
+  </section>
+
+  <footer class="band noche">
+    <div class="wrap pie">
+      <img src="/img/logo/simbolo.webp" alt={en ? 'Expedición Polar symbol' : 'Símbolo Expedición Polar'} width="110" height="110">
+      <div class="mono">© 2026 Expedición Polar SL</div>
+    </div>
+  </footer>
+</main>
+</Base>
+
+<style>
+  .top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
+  .top span:last-child { text-align: right; }
+  .logo { margin: 0; }
+  .logo img { width: 104%; max-width: none; margin-left: -2%; height: auto; }
+  .l2 { display: block; position: relative; margin-top: 2.2%; }
+  .tuck { position: absolute; right: 0; bottom: 18%; width: 30%; }
+  .tuck .mono { display: block; margin-bottom: 10px; }
+  .tuck-t { display: block; font-size: clamp(17px, 1.6vw, 24px); line-height: 1.3; font-weight: 500; }
+  .somos { margin-top: 72px; font-size: clamp(40px, 7.6vw, 116px); line-height: .86; }
+  .in { padding-left: 26%; }
+  .tira-v { overflow: hidden; margin-top: 64px; --u: 1vw; }
+  .tira { display: flex; gap: var(--u); width: max-content; will-change: transform; }
+  .tira img { height: calc(var(--u) * 26); width: auto; flex: none; object-fit: cover; }
+  .lema { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; margin-top: 72px; padding-bottom: 80px; font-size: clamp(40px, 5.4vw, 82px); line-height: .86; }
+  .lema .der { text-align: right; }
+  .manif { font-size: 18px; row-gap: 56px; }
+  .bleed { width: 100%; height: clamp(420px, 60vw, 900px); object-fit: cover; object-position: 50% 55%; }
+  .cada { font-size: clamp(48px, 9.4vw, 146px); }
+  .cada .in { padding-left: 34%; }
+  .origen { padding: 88px 0 96px; overflow: hidden; }
+  .cinta { white-space: nowrap; font-size: clamp(80px, 14vw, 220px); line-height: .82; }
+  .centro { justify-content: center; position: relative; }
+  .centro :global(.idioma) { position: absolute; right: 0; top: 0; }
+  .expes { columns: 4 220px; column-gap: 12px; margin-top: 56px; }
+  .expes img { width: 100%; height: auto; margin-bottom: 12px; break-inside: avoid; }
+  .proyectos { padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 120px; }
+  .pr-t { color: var(--naranja); font-size: clamp(56px, 12vw, 190px); line-height: .82; }
+  .pr.der .pr-t { text-align: right; }
+  .pr-t .in { padding-left: 14%; }
+  .pr-b { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-end; margin-top: 28px; }
+  .pr.der .pr-b { flex-direction: row-reverse; }
+  .pr-v { flex: 3 1 560px; }
+  .pr-p { flex: 1 1 220px; font-size: 16px; line-height: 1.5; }
+  .eq-t { font-size: clamp(56px, 9.4vw, 146px); }
+  .filas { margin-top: 64px; display: flex; flex-direction: column; gap: 10px; }
+  .fila { display: flex; gap: 10px; }
+  .fila img { height: auto; min-width: 0; object-fit: cover; }
+  .filas.mini { margin: 10px 0 0 auto; width: 58%; gap: 6px; }
+  .filas.mini .fila { gap: 6px; }
+  .mail { display: block; text-decoration: none; font-size: clamp(44px, 9.6vw, 150px); overflow-wrap: anywhere; }
+  .mail:hover { color: var(--naranja); }
+  .pie { padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .pie img { width: 110px; height: auto; }
+
+  @media (max-width: 760px) {
+    .tuck { position: static; width: auto; margin-top: 24px; }
+    .somos { margin-top: 48px; }
+    .in, .cada .in { padding-left: 10%; }
+    .tira-v { --u: 2.2vw; margin-top: 44px; }
+    .lema { margin-top: 48px; padding-bottom: 56px; }
+    .lema .der { text-align: left; }
+    .bleed { height: 70vw; min-height: 300px; }
+    .expes { columns: 2; column-gap: 8px; }
+    .expes img { margin-bottom: 8px; }
+    .proyectos { gap: 80px; padding-top: 64px; }
+    .pr-v { flex-basis: 100%; margin-left: 0 !important; margin-right: 0 !important; }
+    .pr.der .pr-t { text-align: left; }
+    .origen { padding: 56px 0 64px; }
+    .filas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fila { display: contents; }
+    .fila img { aspect-ratio: 4 / 5 !important; width: 100%; }
+    .filas.mini { width: 100%; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+  }
+</style>

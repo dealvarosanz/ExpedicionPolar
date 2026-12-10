@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Idioma from '../Idioma.astro';
+
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const pre = en ? '/en' : '';
+
+// Índice privado: cada proyecto nuevo con dossier se añade aquí.
+const lista = [
+  { url: `${pre}/projects/ramonportilla/`, titulo: en ? ['Where is', 'Ramón Portilla?'] : ['¿Dónde está', 'Ramón Portilla?'], ruta: `${pre}/projects/ramonportilla`, img: '/img/portilla/p02_huella_sol.webp', alt: en ? 'Skier with a pulk on the frozen lake' : 'Esquiador con pulka sobre el lago helado', meta: en ? ['Documentary', 'In production · 2027'] : ['Documental', 'En producción · 2027'] },
+];
+---
+<Base lang={lang} es="/projects/" en="/en/projects/" title={en ? 'Projects — Expedición Polar' : 'Proyectos — Expedición Polar'} description={en ? 'Private index of Expedición Polar projects.' : 'Índice privado de proyectos de Expedición Polar.'} privada={true}>
+<main class="noche idx">
+  <div class="wrap" style="padding-top: 28px; padding-bottom: 96px">
+    <div class="mono cab">
+      <a href={en ? '/en/' : '/'} aria-label="Expedición Polar"><img src="/img/logo/simbolo.webp" alt={en ? 'Expedición Polar symbol' : 'Símbolo Expedición Polar'} width="64" height="64"></a>
+      <span><Idioma lang={lang} es="/projects/" en="/en/projects/" /><br><br>{en ? <Fragment>expedicionpolar.com/en/projects<br>Private index · not linked from the home page</Fragment> : <Fragment>expedicionpolar.com/projects<br>Índice privado · no enlazado desde la home</Fragment>}</span>
+    </div>
+    <h1 class="big tit">{en ? <Fragment>Projects</Fragment> : <Fragment>Proyectos</Fragment>}</h1>
+    <p class="intro">{en ? <Fragment>Pages we share by hand with the people who support a project: funders, brands, festivals, crew.</Fragment> : <Fragment>Páginas que compartimos a mano con quien acompaña un proyecto: financiadores, marcas, festivales, equipo.</Fragment>}</p>
+    <div class="lista">
+      {lista.map((p) => (
+        <a class="fila" href={p.url}>
+          <img src={p.img} alt={p.alt} loading="lazy">
+          <div>
+            <div class="big ft">{p.titulo[0]}<br>{p.titulo[1]}</div>
+            <div class="mono" style="margin-top: 12px; color: var(--hielo)">{p.ruta}</div>
+          </div>
+          <div class="mono meta">{p.meta[0]}<br>{p.meta[1]}</div>
+        </a>
+      ))}
+    </div>
+  </div>
+</main>
+</Base>
+
+<style>
+  .idx { min-height: 100vh; }
+  .cab { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 72px; }
+  .cab span { text-align: right; }
+  .cab img { width: 64px; height: auto; }
+  .tit { font-size: clamp(80px, 16vw, 240px); line-height: .8; color: var(--naranja); }
+  .intro { margin: 28px 0 0; max-width: 520px; }
+  .lista { margin-top: 88px; border-top: 2px solid var(--nieve); }
+  .fila { display: grid; grid-template-columns: 320px 1fr auto; gap: 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid rgba(238,237,231,.35); text-decoration: none; }
+  .fila img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; }
+  .fila:hover .ft { color: var(--naranja); }
+  .ft { font-size: clamp(40px, 4.6vw, 68px); line-height: .86; }
+  .meta { text-align: right; }
+  @media (max-width: 760px) { .fila { grid-template-columns: 1fr; gap: 16px; } .meta { text-align: left; } }
+</style>

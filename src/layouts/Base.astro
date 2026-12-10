@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  privada?: boolean;
+  og?: string;
+  lang?: 'es' | 'en';
+  es?: string;
+  en?: string;
+}
+const { title, description, privada = false, og = '/img/tira/antartida.webp', lang = 'es', es, en } = Astro.props;
+const sitio = 'https://expedicionpolar.com';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="claude:search" content="Web de una productora audiovisual de montaña, con tipografía enorme de textura riso, acento naranja y azul hielo, fotos de expediciones y documentales para ver dentro de la página.">
+  <meta name="description" content={description}>
+  {privada && <meta name="robots" content="noindex, nofollow">}
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={sitio + og}>
+  <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'}>
+  {es && <link rel="alternate" hreflang="es" href={sitio + es}>}
+  {en && <link rel="alternate" hreflang="en" href={sitio + en}>}
+  {es && <link rel="alternate" hreflang="x-default" href={sitio + es}>}
+  <link rel="icon" href="/img/logo/simbolo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700..900&family=Space+Mono:wght@400;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" /></filter>
+  </svg>
+  <slot />
+  <div class="grano" aria-hidden="true"></div>
+  <script is:inline>
+    {
+      // Vídeos: se cargan dentro de la página al pulsar, nunca se sale a Vimeo
+      for (const b of document.querySelectorAll('[data-vimeo]')) {
+        b.addEventListener('click', () => {
+          const f = document.createElement('iframe');
+          f.src = 'https://player.vimeo.com/video/' + b.dataset.vimeo + '?autoplay=1&dnt=1&title=0&byline=0&portrait=0';
+          f.allow = 'autoplay; fullscreen; picture-in-picture';
+          f.allowFullscreen = true;
+          f.title = b.getAttribute('aria-label') || 'Vimeo';
+          b.replaceWith(f);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
