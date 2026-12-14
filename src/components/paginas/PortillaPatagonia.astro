@@ -1,0 +1,373 @@
+---
+import Base from '../../layouts/Base.astro';
+import Video from '../Video.astro';
+import Mapa from '../Mapa.astro';
+import Perfil from '../Perfil.astro';
+import Idioma from '../Idioma.astro';
+import { equipoPortilla } from '../../data/portilla.js';
+
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const ES = '/projects/ramonportilla-patagonia/', EN = '/en/projects/ramonportilla-patagonia/';
+const fuentes = {
+  valores: { u: 'https://eu.patagonia.com/dk/en/core-values/', t: en ? 'Patagonia core values' : 'Valores de Patagonia' },
+  cochamo: { u: 'https://eu.patagonia.com/gr/en/stories/planet/articles/', t: en ? 'Cochamó story' : 'Historia de Cochamó' },
+  inc: { u: 'https://www.inc.com/ilan-mochari/patagonia-films.html', t: 'Inc.' },
+  testigo: { u: 'https://www.patagonia.ca/stories/all/?page=5', t: en ? 'Patagonia stories' : 'Historias de Patagonia' },
+  alpinista: { u: 'https://www.patagonia.com/stories/sports/articles/?page=6', t: en ? 'Patagonia story' : 'Historia de Patagonia' },
+  films: { u: 'https://patagonia.ca/films', t: 'Patagonia Films' },
+};
+const filas = en ? [
+  { t: 'Wild places, not overcrowded', p: 'Its purpose is to save our home planet. It publishes stories about protecting valleys from mass tourism and developers, such as the Cochamó Valley in Chile.', f: 'Deosai has been a national park since 1993, created to protect the Himalayan brown bear. In summer tourism and plastic put pressure on it. The first documented winter crossing was in 2021, and only a handful have followed.', s: ['valores', 'cochamo'] },
+  { t: 'Stepping outside the norm', p: 'One of its values is not being bound by convention. It was born from climbers and surfers, with a taste for simplicity and utility.', f: 'A self-supported crossing, on skis and with pulks, with no guide and no support on the route, through a place almost nobody crosses in winter. Ramón left everything for the mountains in the early eighties.', s: ['valores'] },
+  { t: 'Looking after parks and surroundings', p: 'Its environmentalism value: reduce impact, share solutions and work with grassroots groups.', f: 'The film takes place inside a protected national park. Crossing it in winter, self-supported, is the opposite of summer tourism.', s: ['valores'] },
+  { t: 'Ordinary people who gave everything for a place', p: 'Its films follow people who dedicate their lives to a place or a cause. One tells the story of a Chilean surfer who rose from humble beginnings.', f: 'Ramón was born in the working-class neighbourhood of Embajadores, in a humble family of butchers, and was already working at thirteen. He was the first Spaniard to complete the Seven Summits.', s: ['inc'] },
+  { t: 'Passing the baton', p: 'Its stories give voice to generational change, like the surfer who passes the baton to the next generation, or the mountaineer who opens the way for a new generation of women in alpinism.', f: 'Ramón, almost 70, goes back to the snow. The film is for those who come after: there are still places to discover, and they can be loved and looked after.', s: ['testigo', 'alpinista'] },
+  { t: 'The mountain as a shared place', p: 'Patagonia Films presents itself as a collective that makes films on behalf of the planet.', f: 'It is Ramón’s tribute to the mountains, to the great journeys and to the friends who stayed up there.', s: ['films'] },
+] : [
+  { t: 'Lugares salvajes sin masificar', p: 'Su propósito es salvar el planeta. Publica historias para proteger valles frente al turismo masivo y a los promotores, como el valle de Cochamó, en Chile.', f: 'Deosai es parque nacional desde 1993 para proteger al oso pardo del Himalaya. En verano lo presionan el turismo y el plástico. La primera travesía invernal documentada es de 2021 y desde entonces solo unas pocas.', s: ['valores', 'cochamo'] },
+  { t: 'Salirse de la norma', p: 'Uno de sus valores es no estar atado a la convención. Nació de escaladores y surfistas, con un gusto por la simplicidad y la utilidad.', f: 'Una travesía autosuficiente, con esquís y pulkas, sin guía ni apoyo en la ruta, por un lugar que casi nadie cruza en invierno. Ramón lo dejó todo por la montaña a comienzos de los ochenta.', s: ['valores'] },
+  { t: 'Cuidar parques y entornos', p: 'Su valor de ambientalismo: reducir el impacto, compartir soluciones y trabajar con grupos de base.', f: 'La película transcurre dentro de un parque nacional protegido. Cruzarlo en invierno, en autosuficiencia, es lo contrario del turismo de verano.', s: ['valores'] },
+  { t: 'Gente corriente que lo dio todo por un lugar', p: 'Sus películas siguen a personas que dedican su vida a un lugar o una causa. Una de ellas cuenta el ascenso de un surfista chileno desde orígenes humildes.', f: 'Ramón nació en el barrio obrero de Embajadores, en una familia humilde de carniceros, y con trece años ya trabajaba. Fue el primer español en completar las Siete Cumbres.', s: ['inc'] },
+  { t: 'Pasar el testigo', p: 'Sus relatos dan voz al relevo generacional, como el surfista que pasa el testigo a la nueva generación o la alpinista que abre camino a nuevas mujeres en el alpinismo.', f: 'Ramón, con casi 70 años, vuelve a la nieve. La película es para quienes vienen detrás: quedan rincones por conocer y se pueden amar y cuidar.', s: ['testigo', 'alpinista'] },
+  { t: 'La montaña como lugar compartido', p: 'Patagonia Films se presenta como un colectivo que hace películas en nombre del planeta.', f: 'Es el homenaje de Ramón a las montañas, a los grandes viajes y a los amigos que se quedaron arriba.', s: ['films'] },
+];
+---
+<Base lang={lang} es={ES} en={EN} title={en ? 'Where is Ramón Portilla? — Expedición Polar' : '¿Dónde está Ramón Portilla? — Expedición Polar'} description={en ? 'Documentary in production about the mountaineer Ramón Portilla, from Kyrgyzstan to Pakistan. An Expedición Polar production.' : 'Documental en producción sobre el alpinista Ramón Portilla, de Kirguistán a Pakistán. Una producción de Expedición Polar.'} privada={true} og="/img/portilla/hero_aerea.webp">
+<main>
+
+  <!-- PORTADA · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 28px; padding-bottom: 56px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 56px">
+        <a href={en ? '/en/' : '/'} aria-label="Expedición Polar"><img src="/img/logo/horizontal.webp" alt="Expedición Polar" style="height: 28px; width: auto"></a>
+        <Idioma lang={lang} es={ES} en={EN} />
+      </div>
+
+      <h1 class="big" style="margin: 0; font-size: clamp(56px, 9.4vw, 144px); line-height: 0.84">
+        <span style="display: block">{en ? <Fragment>Where is</Fragment> : <Fragment>¿Dónde está</Fragment>}<span class="cap">{en ? <Fragment>A documentary<br>by Álvaro Sanz</Fragment> : <Fragment>Un documental<br>de Álvaro Sanz</Fragment>}</span></span>
+        <span style="display: block; padding-left: 8%">Ramón</span>
+        <span style="display: block; color: #FE8D48; padding-left: 22%">Portilla?</span>
+      </h1>
+
+      <div class="g12" style="margin-top: 48px; align-items: end">
+        <p style="margin: 0; grid-column: 1 / span 6; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; font-weight: 500">{en ? <Fragment>From the Embajadores neighbourhood to exploring the world.</Fragment> : <Fragment>Del barrio de Embajadores a explorar el mundo.</Fragment>}<span class="mono" style="display: block; margin-top: 12px">{en ? <Fragment>¿Dónde está Ramón Portilla?</Fragment> : <Fragment>Where is Ramón Portilla?</Fragment>}</span></p>
+        <div class="mono" style="grid-column: 9 / span 4; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px">
+          {en ? <Fragment><span>Format</span><span>Documentary short · 20–25'</span></Fragment> : <Fragment><span>Formato</span><span>Cortometraje documental · 20–25'</span></Fragment>}
+          {en ? <Fragment><span>Status</span><span>In production</span></Fragment> : <Fragment><span>Estado</span><span>En producción</span></Fragment>}
+          {en ? <Fragment><span>Filming</span><span>Kyrgyzstan 2022 · Pakistan 2027 · Madrid 2027</span></Fragment> : <Fragment><span>Rodaje</span><span>Kirguistán 2022 · Pakistán 2027 · Madrid 2027</span></Fragment>}
+          {en ? <Fragment><span>Production</span><span>Expedición Polar</span></Fragment> : <Fragment><span>Producción</span><span>Expedición Polar</span></Fragment>}
+        </div>
+      </div>
+    </div>
+    <img src="/img/portilla/hero_aerea.webp" alt={en ? 'Top-down view of a skier pulling a pulk across the snow' : 'Vista cenital de un esquiador arrastrando una pulka sobre la nieve'} style="display: block; width: 100%; height: clamp(420px, 52vw, 780px); object-fit: cover; object-position: 50% 50%">
+  </section>
+
+
+  <!-- PATAGONIA · noche -->
+  <section class="sep" style="position: relative; background: #101820; color: #EEEDE7; overflow: hidden">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="mono" style="color: #A3C7D2">{en ? <Fragment>A story from 1990, and a sweater he could not buy.</Fragment> : <Fragment>Una historia de 1990 y de un jersey que no pudo comprar.</Fragment>}</div>
+      <h2 class="big" style="margin: 14px 0 0; font-size: clamp(64px, 14vw, 220px); line-height: 0.82; color: #FE8D48">PATAGONIA</h2>
+      <div class="g12" style="margin-top: 72px; row-gap: 28px">
+        <div style="grid-column: 1 / span 6; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45">
+          <p style="margin: 0 0 22px">{en ? <Fragment>In 1990, a young Spanish climber has just climbed Half Dome and El Capitan, in Yosemite. He climbs in a wool sweater his mother made for him.</Fragment> : <Fragment>En 1990, un joven alpinista español acaba de escalar el Half Dome y El Capitán, en Yosemite. Sube con un jersey de lana que le ha hecho su madre.</Fragment>}</p>
+          <p style="margin: 0 0 22px">{en ? <Fragment>On the last day, in San Francisco, he walks into a mountain shop. He has never seen a fleece. On a hanger there is one from Patagonia, like a sheepskin. He falls in love with it.</Fragment> : <Fragment>El último día, en San Francisco, entra en una tienda de montaña. Nunca ha visto un forro polar. En una percha hay uno de Patagonia, parecido a una piel de borrego. Se enamora de él.</Fragment>}</p>
+          <p style="margin: 0 0 22px">{en ? <Fragment>He cannot buy it. He has no money.</Fragment> : <Fragment>No puede comprarlo. No tiene dinero.</Fragment>}</p>
+          <p style="margin: 0">{en ? <Fragment>He walks out empty-handed. His name is Ramón Portilla, and he will be the first Spaniard to climb the Seven Summits.</Fragment> : <Fragment>Sale con las manos vacías. Se llama Ramón Portilla, y será el primer español en subir las Siete Cumbres.</Fragment>}</p>
+        </div>
+        <p class="big" style="grid-column: 8 / span 5; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 0.96">{en ? <Fragment>Thirty-seven years later, Ramón is still active in the mountains.</Fragment> : <Fragment>Treinta y siete años después, Ramón sigue activo en las montañas.</Fragment>}</p>
+      </div>
+      <div class="g12" style="margin-top: 40px">
+        <p class="txt" style="grid-column: 8 / span 5; margin: 0">{en ? <Fragment>He has climbed Everest, Nanga Parbat, Cho Oyu and Gasherbrum II and, at almost 70, he keeps going. This is his story, and we want to tell it.</Fragment> : <Fragment>Ha subido al Everest, al Nanga Parbat, al Cho Oyu y al Gasherbrum II y, con casi 70 años, sigue en marcha. Esta es su historia, y queremos contarla.</Fragment>}</p>
+      </div>
+      <div class="g12" style="margin-top: 96px; row-gap: 24px">
+        <div class="big" style="grid-column: 1 / span 6; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.92">{en ? <Fragment>A Spain that climbed with what it had on</Fragment> : <Fragment>Una España que subía con lo puesto</Fragment>}</div>
+        <div style="grid-column: 8 / span 5">
+          <p class="txt" style="margin: 0 0 18px">{en ? <Fragment>In the Spain of the eighties and nineties, climbers went up without resources and nobody made a living from mountaineering.</Fragment> : <Fragment>En la España de los ochenta y los noventa, los alpinistas subían sin recursos y nadie vivía del alpinismo.</Fragment>}</p>
+          <p class="txt" style="margin: 0">{en ? <Fragment>Ramón Portilla comes from that Spain. He was born in Madrid in 1958, in the working-class neighbourhood of Embajadores, in a humble family of butchers, and was already working at thirteen. In the early eighties he left everything for the mountains.</Fragment> : <Fragment>Ramón Portilla viene de esa España. Nació en Madrid en 1958, en el barrio obrero de Embajadores, en una familia humilde de carniceros, y con trece años ya trabajaba. A comienzos de los ochenta lo dejó todo por la montaña.</Fragment>}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA PELÍCULA · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 96px; padding-bottom: 104px">
+      {en ? <p class="big" style="margin: 0; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.92">It is not a tribute<span class="cap">The film</span> to Ramón.<span style="display: block; padding-left: 18%">It is Ramón’s tribute</span><span style="display: block; padding-left: 18%">to the mountains.</span></p> : <p class="big" style="margin: 0; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.92">No es un homenaje<span class="cap">La película</span> a Ramón.<span style="display: block; padding-left: 18%">Es el homenaje de Ramón</span><span style="display: block; padding-left: 18%">a las montañas.</span></p>}
+      <div class="g12" style="margin-top: 64px">
+        <p class="txt" style="grid-column: 7 / span 5">{en ? <Fragment>To the great journeys, to exploration and to the friends who stayed up there. It is in that tribute that we truly get to know him. A short, intimate film, told by him.</Fragment> : <Fragment>A los grandes viajes, a las exploraciones y a los amigos que se quedaron arriba. Es en ese homenaje donde, de verdad, llegamos a conocerle. Una película corta, íntima, contada por él.</Fragment>}</p>
+      </div>
+
+      <div class="g12" style="margin-top: 80px">
+        <div style="grid-column: 2 / span 6">
+          <span class="mono" style="display: block; margin-bottom: 14px">{en ? <Fragment>In the director’s words</Fragment> : <Fragment>En palabras del director</Fragment>}</span>
+          <p class="txt">{en ? <Fragment>I started climbing at twelve, and every Saturday I watched <em>Al filo de lo imposible</em>. I recorded it on VHS tapes and watched it hundreds of times. One of its protagonists was Ramón Portilla.</Fragment> : <Fragment>A los doce años empecé a escalar y a ver cada sábado <em>Al filo de lo imposible</em>. Lo grababa en cintas VHS y lo veía cientos de veces. Uno de sus protagonistas era Ramón Portilla.</Fragment>}</p>
+          <p class="txt">{en ? <Fragment>In 2020 we met on the shoot of <em>La cumbre es el camino</em>. I told him I wanted to tell his story and he answered that he had nothing to tell. Until, in 2022, my phone rang: he was going to Kyrgyzstan and, if I went with him, we would tell it.</Fragment> : <Fragment>En 2020 coincidimos en el rodaje de <em>La cumbre es el camino</em>. Le dije que quería contar su historia y me contestó que él no tenía nada que contar. Hasta que en 2022 sonó mi teléfono: se iba a Kirguistán y, si le acompañaba, la contábamos.</Fragment>}</p>
+          <span class="mono" style="display: block; margin-top: 18px">Álvaro Sanz · Director</span>
+        </div>
+      </div>
+
+      <div class="g12" style="margin-top: 96px; row-gap: 48px; align-items: start">
+        <img loading="lazy" src="/img/portilla/p04_retrato_ramon.webp" alt={en ? 'Portrait of Ramón Portilla against an ochre wall' : 'Retrato de Ramón Portilla junto a una pared ocre'} style="grid-column: 1 / span 4; width: 100%; aspect-ratio: 2 / 3; object-fit: cover">
+        <div style="grid-column: 6 / span 6; margin-top: 40px">
+          <span class="mono" style="display: block; margin-bottom: 14px">Ramón Portilla</span>
+          <p class="txt" style="font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4">{en ? <Fragment>He was born in Madrid in 1958, in the working-class neighbourhood of Embajadores, and was already working at thirteen. Some friends took him to the sierra and his life changed course. In the early eighties he left everything for the mountains, at a time when nobody in Spain made a living from mountaineering.</Fragment> : <Fragment>Nació en Madrid en 1958, en el barrio obrero de Embajadores, y con trece años ya trabajaba. Unos amigos lo llevaron a la sierra y su vida cambió de rumbo. A comienzos de los ochenta lo dejó todo por la montaña, cuando en España nadie vivía del alpinismo.</Fragment>}</p>
+          <p class="txt" style="margin-top: 22px">{en ? <Fragment>His first Himalayan expedition was to Thalay Sagar, in 1982. Then came four attempts on K2, reaching 8,400 metres, and Everest in 1992, which he climbed as a film cameraman, filming other climbers. He summited Cho Oyu, Nanga Parbat and Gasherbrum II, and with José Carlos Tamayo and Jon Lazkano made the first Spanish winter ascent of the north face of the Dru.</Fragment> : <Fragment>Su primera expedición al Himalaya fue al Thalay Sagar, en 1982. Después vinieron cuatro intentos al K2, hasta los 8.400 metros, y el Everest en 1992, al que subió como cámara de cine, filmando a otros alpinistas. Hizo cumbre en el Cho Oyu, el Nanga Parbat y el Gasherbrum II, y firmó con José Carlos Tamayo y Jon Lazkano la primera invernal nacional a la cara norte del Dru.</Fragment>}</p>
+          <p class="txt" style="margin-top: 22px">{en ? <Fragment>He spent thirteen years on <em>Al filo de lo imposible</em>, in more than sixty documentaries. He has written <em>Las Siete Cumbres</em>, <em>Historias de bellas montañas</em> and <em>Sueños de Roca</em>, and in 2018 he received the Mosquetón de Oro from the Madrid Mountaineering Federation.</Fragment> : <Fragment>Pasó trece años en <em>Al filo de lo imposible</em>, en más de sesenta documentales. Ha escrito <em>Las Siete Cumbres</em>, <em>Historias de bellas montañas</em> y <em>Sueños de Roca</em>, y en 2018 recibió el Mosquetón de Oro de la Federación Madrileña de Montañismo.</Fragment>}</p>
+          <p style="margin: 48px 0 0; font-family: 'Archivo', sans-serif; font-size: clamp(22px, 2vw, 30px); line-height: 1.25; font-weight: 500; border-left: 3px solid #FE8D48; padding-left: 20px">{en ? <Fragment>“It was the hardest night of my life and, at the same time, one of the most beautiful, when I saw the dawn.”</Fragment> : <Fragment>«Fue la noche más dura de mi vida y a la vez una de las más hermosas cuando vi amanecer.»</Fragment>}<span class="mono" style="display: block; margin-top: 12px">{en ? <Fragment>Ramón, on his fall on the Walker Spur of Mont Blanc: an open fracture and eleven hours hanging from a rope</Fragment> : <Fragment>Ramón, sobre su caída en el espolón Walker del Mont Blanc: fractura abierta y once horas colgado de una cuerda</Fragment>}</span></p>
+          <p style="margin: 36px 0 0; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.3; font-weight: 500; border-left: 3px solid #FE8D48; padding-left: 20px">{en ? <Fragment>“One of the last nomads in a world that has done away with nomads.”</Fragment> : <Fragment>«Uno de los últimos nómadas en un mundo que ha acabado con los nómadas.»</Fragment>}<span class="mono" style="display: block; margin-top: 12px">{en ? <Fragment>Sebastián Álvaro, director of Al filo de lo imposible</Fragment> : <Fragment>Sebastián Álvaro, director de Al filo de lo imposible</Fragment>}</span></p>
+        </div>
+      </div>
+      <div style="margin-top: 96px">
+        <div class="mono rule" style="margin-bottom: 20px">{en ? <Fragment><span>The Seven Summits</span><span>The first Spaniard to complete them</span></Fragment> : <Fragment><span>Las Siete Cumbres</span><span>El primer español en completarlas</span></Fragment>}</div>
+        <div class="cumbres"><div><span class="mono">1986</span><b>Aconcagua</b><span class="mono">{en ? <Fragment>South America</Fragment> : <Fragment>América del Sur</Fragment>}</span></div><div><span class="mono">1992</span><b>Everest</b><span class="mono">Asia</span></div><div><span class="mono">1993</span><b>Kilimanjaro</b><span class="mono">{en ? <Fragment>Africa</Fragment> : <Fragment>África</Fragment>}</span></div><div><span class="mono">1993</span><b>Denali</b><span class="mono">{en ? <Fragment>North America</Fragment> : <Fragment>América del Norte</Fragment>}</span></div><div><span class="mono">1993</span><b>Carstensz</b><span class="mono">{en ? <Fragment>Oceania</Fragment> : <Fragment>Oceanía</Fragment>}</span></div><div><span class="mono">1994</span><b>Vinson</b><span class="mono">{en ? <Fragment>Antarctica</Fragment> : <Fragment>Antártida</Fragment>}</span></div><div><span class="mono">1994</span><b>Elbrus</b><span class="mono">{en ? <Fragment>Europe</Fragment> : <Fragment>Europa</Fragment>}</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIBLIOTECA · naranja -->
+  <section style="position: relative; background: #FE8D48; overflow: hidden">
+    <div class="wrap" style="padding-top: 96px">
+      <div class="big" style="font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">{en ? <Fragment>His library</Fragment> : <Fragment>Su biblioteca</Fragment>}<span class="cap">{en ? <Fragment>More than 40,000<br>slides</Fragment> : <Fragment>Más de 40.000<br>diapositivas</Fragment>}</span></div>
+    </div>
+    <div class="wrap" style="padding-bottom: 96px">
+      <div class="g12" style="margin-top: 56px; row-gap: 40px">
+        <p class="txt" style="grid-column: 1 / span 5; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45">{en ? <Fragment>The heart of the film is an interview in his personal mountain library, at home. Warm, almost painterly light from a single source: books, maps, silence and time for him to talk. Ramón looks back on his career, his ideas, what the mountains and sharing stories have taught him, and how people climbed in the eighties and nineties. It is the only interview in the film: nobody else tells his story.</Fragment> : <Fragment>El corazón de la película es una entrevista en su biblioteca personal de montaña, en casa. Luz cálida, casi de pintura, con una sola fuente: libros, mapas, silencio y tiempo para que hable. Ramón repasa su trayectoria, sus ideas, lo que le han enseñado las montañas y el hecho de compartir historias, y cómo se escalaba en los ochenta y los noventa. Es la única entrevista de la película: nadie más cuenta su historia.</Fragment>}</p>
+        <p class="txt" style="grid-column: 7 / span 5; margin-top: 90px">{en ? <Fragment>After the Walker accident he spent almost two years in and out of operations and took refuge in mountain books; today he has one of the finest mountain libraries in the country. The supporting images come from his archive: more than 40,000 slides from the seventies, eighties, nineties and two-thousands. Everest, Nanga Parbat, Laila Peak. And, with RTVE’s permission, excerpts from <em>Al filo de lo imposible</em>.</Fragment> : <Fragment>Tras el accidente del Walker pasó casi dos años entre operaciones y se refugió en los libros de montaña; hoy tiene una de las mejores bibliotecas de montaña del país. Las imágenes de apoyo salen de su archivo: más de 40.000 diapositivas de los setenta, los ochenta, los noventa y los dos mil. Everest, Nanga Parbat, Laila Peak. Y, con permiso de RTVE, fragmentos de <em>Al filo de lo imposible</em>.</Fragment>}</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 4fr 3fr 4fr; gap: 12px; margin-top: 64px; align-items: start">
+        <img loading="lazy" src="/img/portilla/d_tve_joven.webp" alt={en ? 'A young Ramón Portilla on Al filo de lo imposible, RTVE' : 'Ramón Portilla joven en Al filo de lo imposible, RTVE'} style="width: 100%; aspect-ratio: 1166 / 679; object-fit: cover; margin-top: 60px">
+        <img loading="lazy" src="/img/portilla/d_cima.webp" alt={en ? 'Ramón Portilla on the summit of Everest, 1992' : 'Ramón Portilla en la cima del Everest, 1992'} style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover">
+        <img loading="lazy" src="/img/portilla/a_tve1.webp" alt={en ? 'Filming Al filo de lo imposible in the high mountains' : 'Rodaje de Al filo de lo imposible en alta montaña'} style="width: 100%; aspect-ratio: 1400 / 815; object-fit: cover; margin-top: 120px">
+      </div>
+      <p class="mono" style="margin: 20px 0 0">{en ? <Fragment>Ramón Portilla’s archive · RTVE</Fragment> : <Fragment>Archivo de Ramón Portilla · RTVE</Fragment>}</p>
+    </div>
+  </section>
+
+  <!-- KIRGUISTÁN · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 40px">
+      <div class="g12" style="align-items: end">
+        <div class="big" style="grid-column: 1 / span 7; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">Song-Köl<span class="cap">{en ? <Fragment>Kyrgyzstan<br>February 2022<br>Filmed</Fragment> : <Fragment>Kirguistán<br>Febrero 2022<br>Rodado</Fragment>}</span><br>−38 °C</div>
+        <p class="txt" style="grid-column: 9 / span 4">{en ? <Fragment>In February 2022 we crossed the frozen Song-Köl lake with Ramón, at 3,016 metres, in the heart of the Tien Shan, on skis and self-supported. That trip was the driving force behind this project: it was there that we realised we had to tell Ramón’s story.</Fragment> : <Fragment>En febrero de 2022 cruzamos con Ramón el lago Song-Köl helado, a 3.016 metros, en pleno Tien Shan, con esquís y en autosuficiencia. Aquel viaje fue el motor de este proyecto: allí nos dimos cuenta de que teníamos que contar la historia de Ramón.</Fragment>}</p>
+      </div>
+    </div>
+    <div class="wrap" style="padding-bottom: 104px">
+      <div style="margin: 24px 0 56px"><Mapa src="/img/portilla/mapa_songkol.svg" alt={en ? 'Sketch of Song-Köl lake with the line of the ski crossing' : 'Esquema del lago Song-Köl con la línea de la travesía en esquí'} etiquetas={en ? [{"x": 720, "y": 300, "t": "Song-Köl Lake", "sub": "3,016 m", "lado": "arriba"}, {"x": 720, "y": 430, "t": "Ski crossing", "sub": "February 2022 · −38 °C", "lado": "abajo", "color": "#101820"}, {"x": 120, "y": 90, "t": "Tien Shan", "lado": "der", "menor": true}, {"x": 1320, "y": 640, "t": "Naryn Region", "lado": "izq", "menor": true}] : [{"x": 720, "y": 300, "t": "Lago Song-Köl", "sub": "3.016 m", "lado": "arriba"}, {"x": 720, "y": 430, "t": "Travesía en esquí", "sub": "Febrero 2022 · −38 °C", "lado": "abajo", "color": "#101820"}, {"x": 120, "y": 90, "t": "Tien Shan", "lado": "der", "menor": true}, {"x": 1320, "y": 640, "t": "Región de Naryn", "lado": "izq", "menor": true}]} pie={en ? '41°50′N 75°10′E · Kyrgyzstan · Indicative sketch, not an official map' : '41°50′N 75°10′E · Kirguistán · Esquema orientativo, no cartografía oficial'} /></div>
+      <div style="display: grid; grid-template-columns: 5fr 3fr 4fr; gap: 12px; align-items: start">
+        <img loading="lazy" src="/img/portilla/p02_huella_sol.webp" alt={en ? 'A skier pulls a pulk under a veiled sun on the frozen lake' : 'Un esquiador arrastra una pulka bajo un sol velado sobre el lago helado'} style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover">
+        <div style="display: grid; gap: 12px; margin-top: 120px">
+          <img loading="lazy" src="/img/portilla/p06_jinete.webp" alt={en ? 'Kyrgyz rider in a fur hat beside his horse' : 'Jinete kirguís con gorro de piel junto a su caballo'} style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%">
+          <img loading="lazy" src="/img/portilla/p22_cena_velas.webp" alt={en ? 'Candlelit dinner in a Kyrgyz home' : 'Cena a la luz de las velas en una casa kirguís'} style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover">
+        </div>
+        <div style="display: grid; gap: 12px; margin-top: 40px">
+          <img loading="lazy" src="/img/portilla/p17_campamento_niebla.webp" alt={en ? 'Camp with tents in the freezing fog' : 'Campamento con tiendas en la niebla helada'} style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+          <img loading="lazy" src="/img/portilla/p05_pulka_monte.webp" alt={en ? 'Skier pulling the pulk in front of a snowy mountain' : 'Esquiador tirando de la pulka frente a una montaña nevada'} style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+          <img loading="lazy" src="/img/portilla/p18_caballo_nieve.webp" alt={en ? 'Rider seen from behind climbing a snowy valley at dusk' : 'Jinete de espaldas subiendo un valle nevado al anochecer'} style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEPARADOR · a partir de aquí, la película que queremos rodar -->
+  <section class="sep" style="position: relative; background: #101820; color: #EEEDE7; overflow: hidden">
+    <div class="wrap" style="padding-top: 80px">
+      <div class="mono" style="color: #A3C7D2">{en ? <Fragment>From here on</Fragment> : <Fragment>A partir de aquí</Fragment>}</div>
+      <div class="big" style="margin-top: 14px; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88; color: #FE8D48">{en ? <Fragment>The documentary</Fragment> : <Fragment>El documental</Fragment>}<span class="cap" style="color: #A3C7D2">{en ? <Fragment>Pakistan and Madrid<br>2027</Fragment> : <Fragment>Pakistán y Madrid<br>2027</Fragment>}</span><br>{en ? <Fragment>we want to film</Fragment> : <Fragment>que queremos rodar</Fragment>}</div>
+      <p class="txt" style="margin-top: 24px; max-width: 560px">{en ? <Fragment>Two trips to Pakistan and an interview in Madrid. Everything that follows is the film.</Fragment> : <Fragment>Dos viajes a Pakistán y una entrevista en Madrid. Todo lo que viene a continuación es la película.</Fragment>}</p>
+    </div>
+    <div class="ruta" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path d="M0,150 C200,130 340,60 560,48 S 980,140 1180,110 S 1380,60 1440,70" fill="none" stroke="#A3C7D2" stroke-opacity=".22" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path d="M0,196 C220,180 380,100 600,90 S 1000,186 1200,156 S 1390,108 1440,116" fill="none" stroke="#A3C7D2" stroke-opacity=".16" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path d="M0,120 C180,104 320,26 540,12 S 960,96 1170,70 S 1370,24 1440,30" fill="none" stroke="#A3C7D2" stroke-opacity=".12" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path d="M0,180 C80,170 100,140 144,136 S 520,60 662,66 S 1100,150 1267,121 S 1400,90 1440,96" fill="none" stroke="#FE8D48" stroke-width="2" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span class="hito" style="left: 10%; top: 61.8%"><i></i><b class="mono">{en ? <Fragment>Skardu<br>Before setting off</Fragment> : <Fragment>Skardu<br>Antes de salir</Fragment>}</b></span>
+      <span class="hito" style="left: 46%; top: 30%"><i></i><b class="mono">{en ? <Fragment>Deosai<br>February 2027</Fragment> : <Fragment>Deosai<br>Febrero 2027</Fragment>}</b></span>
+      <span class="hito" style="left: 88%; top: 55%"><i></i><b class="mono">{en ? <Fragment>Laila Peak<br>During 2027</Fragment> : <Fragment>Laila Peak<br>Durante 2027</Fragment>}</b></span>
+    </div>
+  </section>
+
+  <!-- PAKISTÁN · hielo -->
+  <section style="position: relative; background: #A3C7D2">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+            <div class="g12" style="row-gap: 32px">
+        <div class="big" style="grid-column: 1 / span 5; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">Skardu{en ? <Fragment><span class="cap">Before setting off</span></Fragment> : <Fragment><span class="cap">Antes de salir</span></Fragment>}</div>
+        <p class="txt" style="grid-column: 7 / span 5">{en ? <Fragment>The days before, in Skardu, with old expedition friends and local people. Tea, conversations, preparations. The feeling of a journey from another era.</Fragment> : <Fragment>Los días previos, en Skardu, con viejos amigos de expedición y gente del lugar. Té, conversaciones, preparativos. La sensación de un viaje de otra época.</Fragment>}</p>
+      </div>
+
+      <div class="g12" style="margin-top: 120px; row-gap: 32px">
+        <div class="big" style="grid-column: 1 / span 12; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">Deosai<span class="cap">{en ? <Fragment>February 2027<br>Average altitude<br>4,114 m</Fragment> : <Fragment>Febrero 2027<br>Altitud media<br>4.114 m</Fragment>}</span></div>
+        <p class="txt" style="grid-column: 1 / span 5; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45">{en ? <Fragment>A self-supported winter crossing of the Deosai plateau, at the foot of Nanga Parbat, from Chilam to Sadpara. In winter the snow closes the access routes and no services stay open. The first documented winter crossing was in 2021, and only a handful have been made since. We chose it to recover Ramón’s spirit from the seventies, eighties and nineties: few maps, little knowledge of the terrain, a raw adventure without today’s excesses. The feeling of a true explorer.</Fragment> : <Fragment>Una travesía invernal y autosuficiente por la meseta de Deosai, a los pies del Nanga Parbat, de Chilam a Sadpara. En invierno la nieve cierra los accesos y no queda ningún servicio abierto. La primera travesía invernal documentada es de 2021, y desde entonces solo se cuentan unas pocas. La elegimos para recuperar el espíritu de Ramón en los setenta, ochenta y noventa: poca cartografía, poco conocimiento del terreno, una aventura cruda y sin los excesos de hoy. La sensación de un explorador de verdad.</Fragment>}</p>
+        <div style="grid-column: 7 / span 5; margin-top: 60px">
+          <p class="txt" style="margin: 0">{en ? <Fragment>And at night, the tent. Ramón warming himself by the stove, thinking out loud. The friends who are no longer here, the mountains he never climbed, the adventures left undone. That is where the intimacy of the film lies.</Fragment> : <Fragment>Y de noche, la tienda. Ramón calentándose junto al hornillo, pensando en voz alta. Los amigos que ya no están, las montañas que nunca subió, las aventuras que se quedaron por hacer. Ahí está la intimidad de la película.</Fragment>}</p>
+          <img loading="lazy" src="/img/portilla/ramon_tienda.webp" alt={en ? 'Ramón Portilla inside the tent, smiling, next to the stove' : 'Ramón Portilla dentro de la tienda de campaña, sonriendo, junto al hornillo'} width="1067" height="1600" style="display: block; width: 72%; height: auto; margin-top: 32px">
+          <p class="mono" style="margin: 10px 0 0; text-transform: none; letter-spacing: .02em; font-size: 11px">{en ? <Fragment>Ramón in the tent at Song-Köl lake. February 2022.</Fragment> : <Fragment>Ramón en la tienda, en el lago Song-Köl. Febrero de 2022.</Fragment>}</p>
+        </div>
+      </div>
+      <div style="margin-top: 72px"><Mapa src="/img/portilla/mapa_deosai.svg" alt={en ? 'Sketch of the Deosai crossing, from Chilam to Sadpara' : 'Esquema de la travesía de Deosai, de Chilam a Sadpara'} etiquetas={en ? [{"x": 190, "y": 170, "t": "Nanga Parbat", "sub": "8,126 m", "lado": "der"}, {"x": 380, "y": 470, "t": "Chilam", "sub": "3,400 m · Start", "lado": "abajo"}, {"x": 720, "y": 400, "t": "Sheosar Lake", "sub": "≈ 4,140 m", "lado": "abajo"}, {"x": 1010, "y": 330, "t": "Deosai Top", "sub": "4,200 m", "lado": "abajo"}, {"x": 1200, "y": 240, "t": "Sadpara", "sub": "Finish", "lado": "izq"}, {"x": 1330, "y": 130, "t": "Skardu", "lado": "izq", "menor": true}, {"x": 760, "y": 560, "t": "Deosai Plateau", "sub": "Average altitude 4,114 m", "lado": "abajo", "menor": true}] : [{"x": 190, "y": 170, "t": "Nanga Parbat", "sub": "8.126 m", "lado": "der"}, {"x": 380, "y": 470, "t": "Chilam", "sub": "3.400 m · Salida", "lado": "abajo"}, {"x": 720, "y": 400, "t": "Lago Sheosar", "sub": "≈ 4.140 m", "lado": "abajo"}, {"x": 1010, "y": 330, "t": "Deosai Top", "sub": "4.200 m", "lado": "abajo"}, {"x": 1200, "y": 240, "t": "Sadpara", "sub": "Llegada", "lado": "izq"}, {"x": 1330, "y": 130, "t": "Skardu", "lado": "izq", "menor": true}, {"x": 760, "y": 560, "t": "Meseta de Deosai", "sub": "Altitud media 4.114 m", "lado": "abajo", "menor": true}]} pie={en ? '34°58′N 75°24′E · Gilgit-Baltistan · Reference route, to be confirmed' : '34°58′N 75°24′E · Gilgit-Baltistán · Ruta de referencia, a confirmar'} /></div>
+      <div style="margin-top: 40px"><Perfil lang={lang} puntos={[[0, 3400, 'Chilam'], [0.18, 4100, en ? 'Access pass' : 'Paso de acceso'], [0.42, 4140, 'Sheosar'], [0.7, 4200, 'Deosai Top'], [1, 2636, en ? 'Sadpara Lake' : 'Lago Sadpara']]} pie={en ? 'Indicative altitude profile · Distances and heights to be confirmed' : 'Perfil de altitud orientativo · Distancias y cotas por confirmar'} /></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 0">
+      <img loading="lazy" src="/img/portilla/p11_tienda_sol.webp" alt={en ? 'Pitching the tent under a veiled sun on the snowy plain' : 'Montando la tienda bajo un sol velado en la llanura nevada'} style="display: block; width: 100%; height: clamp(360px, 40vw, 600px); object-fit: cover">
+      <img loading="lazy" src="/img/portilla/p08_huellas.webp" alt={en ? 'Ski tracks disappearing into the fog' : 'Huellas de esquí que se pierden en la niebla'} style="display: block; width: 100%; height: clamp(360px, 40vw, 600px); object-fit: cover">
+    </div>
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="g12" style="row-gap: 32px">
+        <div class="big" style="grid-column: 1 / span 12; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88; text-align: right">Laila Peak<span class="cap" style="text-align: left">{en ? <Fragment>During 2027<br>Summit 6,096 m<br>Base camp ≈ 4,200 m</Fragment> : <Fragment>Durante 2027<br>Cumbre 6.096 m<br>Campo base ≈ 4.200 m</Fragment>}</span></div>
+        <p class="txt" style="grid-column: 2 / span 5; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45">{en ? <Fragment>A second trip to Laila Peak base camp, on the Gondogoro Glacier, in the Hushe valley, within sight of K2 and Masherbrum. Ramón climbed it on his sixth attempt with Carlos Suárez and Darío Barrio, close friends he later lost: Darío in 2014, Carlos in 2025. It is the place where we reach the very heart of the man.</Fragment> : <Fragment>Un segundo viaje al campo base del Laila Peak, sobre el glaciar Gondogoro, en el valle de Hushe, a la vista del K2 y del Masherbrum. Ramón la subió al sexto intento con Carlos Suárez y Darío Barrio, grandes amigos que después perdió: Darío en 2014, Carlos en 2025. Es el lugar donde llegamos a lo más hondo del personaje.</Fragment>}</p>
+        <div style="grid-column: 8 / span 4; margin-top: 60px">
+          <img loading="lazy" src="/img/portilla/d_laila.webp" alt={en ? 'Ramón Portilla, Carlos Suárez and Darío Barrio on the summit of Laila Peak' : 'Ramón Portilla, Carlos Suárez y Darío Barrio en la cima del Laila Peak'} style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+          <p class="mono" style="margin: 10px 0 0; text-transform: none; letter-spacing: .02em; font-size: 11px">{en ? <Fragment>Ramón Portilla with Darío Barrio and Carlos Suárez on the summit of Laila Peak. From there, Carlos came down with a BASE jump.</Fragment> : <Fragment>Ramón Portilla con Darío Barrio y Carlos Suárez en la cima del Laila Peak. Desde ahí, Carlos bajó con un salto BASE.</Fragment>}</p>
+          <p class="txt" style="margin-top: 22px">{en ? <Fragment>It is also a different light. After the absolute white of Deosai, the Karakoram gives us a different colour palette to close the film.</Fragment> : <Fragment>También es otra luz. Después del blanco absoluto de Deosai, el Karakórum nos da una paleta de color distinta para cerrar la película.</Fragment>}</p>
+        </div>
+      </div>
+      <div style="margin-top: 72px"><Mapa src="/img/portilla/mapa_laila.svg" alt={en ? 'Sketch of the Hushe valley up to Laila Peak base camp' : 'Esquema del valle de Hushe hasta el campo base del Laila Peak'} etiquetas={en ? [{"x": 1150, "y": 110, "t": "K2", "sub": "8,611 m", "lado": "der"}, {"x": 640, "y": 300, "t": "Masherbrum", "sub": "7,821 m", "lado": "izq"}, {"x": 930, "y": 380, "t": "Laila Peak", "sub": "6,096 m", "lado": "der", "color": "#101820"}, {"x": 880, "y": 470, "t": "Base camp", "sub": "≈ 4,200 m", "lado": "der"}, {"x": 840, "y": 650, "t": "Hushe", "lado": "der"}, {"x": 1010, "y": 560, "t": "Gondogoro Glacier", "lado": "der", "menor": true}] : [{"x": 1150, "y": 110, "t": "K2", "sub": "8.611 m", "lado": "der"}, {"x": 640, "y": 300, "t": "Masherbrum", "sub": "7.821 m", "lado": "izq"}, {"x": 930, "y": 380, "t": "Laila Peak", "sub": "6.096 m", "lado": "der", "color": "#101820"}, {"x": 880, "y": 470, "t": "Campo base", "sub": "≈ 4.200 m", "lado": "der"}, {"x": 840, "y": 650, "t": "Hushe", "lado": "der"}, {"x": 1010, "y": 560, "t": "Glaciar Gondogoro", "lado": "der", "menor": true}]} pie={en ? '35°35′N 76°24′E · Karakoram · Indicative sketch, not an official map' : '35°35′N 76°24′E · Karakórum · Esquema orientativo, no cartografía oficial'} /></div>
+    </div>
+  </section>
+
+  <!-- TRATAMIENTO · noche -->
+  <section style="position: relative; background: #101820; color: #EEEDE7">
+    <img loading="lazy" src="/img/home/topo_hielo.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.12; pointer-events: none">
+    <div class="wrap" style="position: relative; padding-top: 104px; padding-bottom: 104px">
+      <div class="mono" style="display: flex; justify-content: space-between; border-bottom: 2px solid #EEEDE7; padding-bottom: 12px; margin-bottom: 72px">{en ? <Fragment><span>Visual approach</span><span>Camera · light · time</span></Fragment> : <Fragment><span>Tratamiento audiovisual</span><span>Cámara · luz · tiempo</span></Fragment>}</div>
+
+      {en ? <p class="big" style="margin: 0; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.92; color: #FE8D48">Nature is not<span style="display: block; padding-left: 12%">just our canvas.</span><span style="display: block; padding-left: 30%; color: #EEEDE7">It is also</span><span style="display: block; padding-left: 30%; color: #EEEDE7">our brush.</span></p> : <p class="big" style="margin: 0; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.92; color: #FE8D48">La naturaleza no es<span style="display: block; padding-left: 12%">solo nuestro lienzo.</span><span style="display: block; padding-left: 30%; color: #EEEDE7">También es</span><span style="display: block; padding-left: 30%; color: #EEEDE7">nuestro pincel.</span></p>}
+
+      <div class="g12" style="margin-top: 88px; row-gap: 48px">
+        <p class="txt" style="grid-column: 1 / span 4">{en ? <Fragment>We shoot with cinema quality and a cinematic eye. No action cameras strapped to a helmet: every shot is thought through, even at thirty below zero.</Fragment> : <Fragment>Rodamos con calidad de cine y mirada cinematográfica. Nada de cámaras de acción colgadas del casco: cada plano está pensado, aunque se ruede a treinta bajo cero.</Fragment>}</p>
+        <p class="txt" style="grid-column: 5 / span 4; margin-top: 80px">{en ? <Fragment>We are a crew used to filming in harsh conditions. That lets us look for beauty without losing the truth: carefully composed shots and raw, authentic moments in the same sequence.</Fragment> : <Fragment>Somos un equipo acostumbrado a filmar en la dureza. Eso nos deja buscar la belleza sin perder la verdad: planos estéticos y momentos crudos, auténticos, en la misma secuencia.</Fragment>}</p>
+        <p class="txt" style="grid-column: 9 / span 4; margin-top: 160px">{en ? <Fragment>We respect the hostile environment and adapt to its light and its weather. The sun, the blizzards, the sub-zero cold, the heavy snowfalls, the blue hour and the nights share the lead with Ramón.</Fragment> : <Fragment>Respetamos el entorno hostil y nos adaptamos a su luz y a su clima. El sol, las ventiscas, el frío bajo cero, las grandes nevadas, la hora azul y las noches son coprotagonistas junto a Ramón.</Fragment>}</p>
+        <p class="txt" style="grid-column: 3 / span 5">{en ? <Fragment>And always on alert. The photo and camera team stays attentive to everything that happens, because what needs telling almost never gives warning.</Fragment> : <Fragment>Y siempre en alerta. El equipo de foto y cámara vive atento a todo lo que pasa, porque lo que hay que contar casi nunca avisa.</Fragment>}</p>
+        <p class="txt" style="grid-column: 8 / span 5; margin-top: 40px">{en ? <Fragment>I want to stay close to Ramón and tell his story like two friends travelling together, respecting his silences. A gaze close to German Romanticism and the Hudson River School: natural light, frozen horizons, silence. Ramón does not act: he tells his own story.</Fragment> : <Fragment>Quiero estar pegado a Ramón y contar su historia como dos amigos que viajan, respetando sus silencios. Una mirada cercana al romanticismo alemán y a la Escuela del Hudson: luz natural, horizontes helados, silencio. Ramón no actúa: se cuenta.</Fragment>}</p>
+      </div>
+
+            <div style="margin-top: 120px">
+        <div class="mono" style="margin-bottom: 14px; color: #A3C7D2">{en ? <Fragment>Trailer · Song-Köl 2022</Fragment> : <Fragment>Tráiler · Song-Köl 2022</Fragment>}</div>
+        <Video id="1249682920" img="/img/portilla/p07_aerea.webp" alt={en ? 'Aerial view of a skier with a pulk on the ice' : 'Vista aérea de un esquiador con pulka sobre el hielo'} label={en ? 'Watch the trailer' : 'Ver el tráiler'} />
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+      <div class="g12" style="row-gap: 40px; align-items: start">
+        <div class="big" style="grid-column: 1 / span 5; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">{en ? <Fragment>The team</Fragment> : <Fragment>El equipo</Fragment>}</div>
+        <div style="grid-column: 7 / span 6; display: grid; grid-template-columns: auto 1fr; gap: 14px 28px; font-size: 18px; line-height: 1.35">
+          {en ? <Fragment><span class="mono" style="padding-top: 5px">With</span></Fragment> : <Fragment><span class="mono" style="padding-top: 5px">Con</span></Fragment>}<span>Ramón Portilla</span>
+          {en ? <Fragment><span class="mono" style="padding-top: 5px">Director</span></Fragment> : <Fragment><span class="mono" style="padding-top: 5px">Dirección</span></Fragment>}<span>Álvaro Sanz</span>
+          {en ? <Fragment><span class="mono" style="padding-top: 5px">Director of photography</span></Fragment> : <Fragment><span class="mono" style="padding-top: 5px">Dirección de fotografía</span></Fragment>}<span>Laia Gil</span>
+          {en ? <Fragment><span class="mono" style="padding-top: 5px">Specialist camera and stills</span></Fragment> : <Fragment><span class="mono" style="padding-top: 5px">Cámara especialista y foto fija</span></Fragment>}<span>Juan Sisto</span>
+          {en ? <Fragment><span class="mono" style="padding-top: 5px">Production</span></Fragment> : <Fragment><span class="mono" style="padding-top: 5px">Producción</span></Fragment>}<span>Expedición Polar</span>
+          {en ? <Fragment><span class="mono" style="padding-top: 5px">Filmed in</span><span>Kyrgyzstan, the Karakoram, Laila Peak base camp and Madrid</span></Fragment> : <Fragment><span class="mono" style="padding-top: 5px">Rodado en</span><span>Kirguistán, Karakórum, campo base del Laila Peak y Madrid</span></Fragment>}
+        </div>
+      </div>
+      <div class="g12" style="margin-top: 72px; row-gap: 32px; font-size: 16px; line-height: 1.5">
+        <p class="txt" style="grid-column: 1 / span 4">{en ? <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Álvaro Sanz · Director</span>Twenty-five years filming the relationship between people and nature: Antarctica, Alaska, the Himalayas, Kyrgyzstan. He has directed <em>Horizonte Norte</em>, <em>ÅLBØR</em> and <em>La cumbre es el camino</em>, Best Film at the BCN Sports Film Festival.</Fragment> : <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Álvaro Sanz · Dirección</span>Veinticinco años rodando la relación del ser humano con la naturaleza: la Antártida, Alaska, el Himalaya, Kirguistán. Ha dirigido <em>Horizonte Norte</em>, <em>ÅLBØR</em> y <em>La cumbre es el camino</em>, Mejor película en el BCN Sports Film Festival.</Fragment>}</p>
+        <p class="txt" style="grid-column: 5 / span 4; margin-top: 0">{en ? <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Laia Gil · Director of photography</span>An athlete, used to filming where cold, altitude and fatigue make things hard for the camera.</Fragment> : <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Laia Gil · Dirección de fotografía</span>Deportista, acostumbrada a rodar donde el frío, la altitud y el cansancio se lo ponen difícil a la cámara.</Fragment>}</p>
+        <p class="txt" style="grid-column: 9 / span 4; margin-top: 0">{en ? <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Juan Sisto · Specialist camera and stills</span>Twenty-five years filming together in the most extreme places on the planet. He was the protagonist of <em>Horizonte Norte</em>, from Chile to Alaska by bike.</Fragment> : <Fragment><span class="mono" style="display: block; margin-bottom: 8px">Juan Sisto · Cámara especialista y foto fija</span>Veinticinco años rodando juntos en los lugares más extremos del planeta. Fue el protagonista de <em>Horizonte Norte</em>, de Chile a Alaska en bicicleta.</Fragment>}</p>
+      </div>
+      <div class="eq-fotos">
+        {equipoPortilla.map((fila) => (
+          <div class="eq-fila">
+            {fila.map((e) => (
+              <img src={`/img/portilla/equipo/${e.f}.webp`} alt={en ? e.alt_en : e.alt} width={e.w} height={e.h} loading="lazy" style={`flex: ${(e.w / e.h).toFixed(4)} 1 0; aspect-ratio: ${e.w} / ${e.h}`}>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SINTONÍA · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="big" style="font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">{en ? <Fragment>What we want to tell</Fragment> : <Fragment>Lo que queremos contar</Fragment>}<span class="cap">{en ? <Fragment>And where we are<br>in tune with Patagonia</Fragment> : <Fragment>Y dónde estamos<br>en sintonía con Patagonia</Fragment>}</span></div>
+      <div class="g12" style="margin-top: 56px; row-gap: 32px">
+        <p class="txt" style="grid-column: 1 / span 5; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; margin: 0">{en ? <Fragment>The film tells new generations what it is like to explore a corner of the planet that is still not overcrowded, and that is what Patagonia stands for: wild places to protect, people who step outside the norm and a love of the mountains that becomes looking after them.</Fragment> : <Fragment>La película cuenta a las nuevas generaciones cómo es explorar un rincón del planeta que sigue sin masificar, y eso es lo que Patagonia defiende: lugares salvajes que proteger, gente que se sale de la norma y un amor por la montaña que se traduce en cuidarla.</Fragment>}</p>
+        <ul class="txt" style="grid-column: 7 / span 6; margin: 0; padding-left: 20px">
+          {(en ? ['What it is like to explore truly unexplored terrain.', 'That there are still corners of the planet that are not overcrowded.', 'That it is possible to step outside the norm.', 'That we can look after the planet, the national parks and their surroundings.', 'That we can love the mountains.'] : ['Cómo es explorar un terreno realmente inexplorado.', 'Que todavía quedan rincones del planeta sin masificar.', 'Que se puede salir de la norma.', 'Que podemos cuidar el planeta, los parques naturales y los entornos.', 'Que se puede amar las montañas.']).map((x) => <li style="margin-bottom: 10px">{x}</li>)}
+        </ul>
+      </div>
+      <div style="margin-top: 88px">
+        <div class="mono rule" style="margin-bottom: 8px">{en ? <Fragment><span>What Patagonia says and does</span><span>What the film tells</span></Fragment> : <Fragment><span>Lo que Patagonia dice y hace</span><span>Lo que cuenta la película</span></Fragment>}</div>
+        {filas.map((r) => (
+          <div class="g12 fila" style="padding: 26px 0; border-top: 1px solid currentColor; row-gap: 14px; align-items: start">
+            <div class="mono" style="grid-column: 1 / span 3">{r.t}</div>
+            <p class="txt" style="grid-column: 4 / span 4; margin: 0; font-size: 16px; line-height: 1.5">{r.p}<span class="mono" style="display: block; margin-top: 8px; text-transform: none; letter-spacing: .02em; font-size: 11px">{r.s.map((k, i) => <Fragment>{i > 0 ? ' · ' : ''}<a href={fuentes[k].u} target="_blank" rel="noopener">{fuentes[k].t}</a></Fragment>)}</span></p>
+            <p class="txt" style="grid-column: 8 / span 5; margin: 0; font-size: 16px; line-height: 1.5">{r.f}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ PATAGONIA · naranja -->
+  <section style="position: relative; background: #FE8D48">
+    <div class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+      <div class="big" style="font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">{en ? <Fragment>Why Patagonia</Fragment> : <Fragment>Por qué Patagonia</Fragment>}</div>
+      <div class="g12" style="margin-top: 48px; row-gap: 24px">
+        <p class="txt" style="grid-column: 1 / span 5; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; margin: 0">{en ? <Fragment>Because Patagonia is at the origin of this story: it was the garment a young Ramón could not buy in 1990. And because the 2027 journey shares with the brand what matters most: the mountain as a place and self-sufficiency.</Fragment> : <Fragment>Porque Patagonia está en el origen de esta historia: fue la prenda que un joven Ramón no pudo comprar en 1990. Y porque el viaje de 2027 comparte con la marca lo esencial: la montaña como lugar y la autosuficiencia.</Fragment>}</p>
+        <div style="grid-column: 7 / span 5">
+          <p class="txt" style="margin: 0 0 18px">{en ? <Fragment>We would love to talk with you about exploring a relationship with the brand on this expedition. We believe that together we can generate very good material, in the documentary and in the photographs of the journey.</Fragment> : <Fragment>Nos encantaría poder hablar con vosotros para explorar una relación con la marca en esta expedición. Creemos que juntos podemos generar muy buen material, en el documental y en las fotografías del viaje.</Fragment>}</p>
+          <p class="txt" style="margin: 0">{en ? <Fragment>The documentary is independent and will remain so. What we propose is an open conversation.</Fragment> : <Fragment>El documental es independiente y así seguirá. Lo que proponemos es una conversación abierta.</Fragment>}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO · hielo -->
+  <section style="position: relative; background: #A3C7D2">
+    <div class="wrap" style="padding-top: 72px; padding-bottom: 80px">
+      <div class="mono" style="display: flex; justify-content: space-between; margin-bottom: 18px">{en ? <Fragment><span>Let’s talk about the project</span></Fragment> : <Fragment><span>Hablemos del proyecto</span></Fragment>}<span>Expedición Polar SL</span></div>
+      <a class="big" href="mailto:hola@expedicionpolar.com" style="display: block; text-decoration: none; font-size: clamp(36px, 5.6vw, 84px); line-height: 0.88; overflow-wrap: anywhere">hola@<span style="padding-left: 14%">expedicion</span><span style="padding-left: 40%">polar.com</span></a>
+    </div>
+  </section>
+
+  <footer style="position: relative; background: #101820; color: #EEEDE7">
+    <div class="wrap" style="padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+      <img src="/img/logo/simbolo.webp" alt={en ? 'Expedición Polar symbol' : 'Símbolo Expedición Polar'} style="width: 110px; height: auto">
+      <div class="mono">© 2026 Expedición Polar SL</div>
+    </div>
+  </footer>
+
+</main>
+</Base>
+
+<style>
+  .eq-fotos { margin-top: 72px; display: flex; flex-direction: column; gap: 8px; }
+  .eq-fila { display: flex; gap: 8px; }
+  .eq-fila img { height: auto; min-width: 0; object-fit: cover; }
+  .cumbres { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+  .cumbres > div { border-top: 1px solid currentColor; padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .cumbres b { font-family: 'Big Shoulders', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(20px, 1.9vw, 28px); line-height: 1; filter: url(#tinta); }
+  @media (max-width: 760px) { .cumbres { grid-template-columns: 1fr 1fr; row-gap: 18px; } }
+  .ruta { position: relative; height: clamp(160px, 16vw, 240px); margin-top: 32px; margin-bottom: 48px; }
+  .ruta svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hito { position: absolute; transform: translate(-6px, -6px); }
+  .hito i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #FE8D48; box-shadow: 0 0 0 4px #101820; }
+  .hito b { position: absolute; left: 0; top: 20px; white-space: nowrap; color: #EEEDE7; font-weight: 400; }
+  .hito:last-of-type b { left: auto; right: 0; text-align: right; }
+  @media (max-width: 760px) {
+    div[style*="grid-template-columns: 5fr 3fr 4fr"], div[style*="grid-template-columns: 4fr 3fr 4fr"] { grid-template-columns: 1fr 1fr !important; }
+    div[style*="grid-template-columns: 4fr 3fr 4fr"] > img, div[style*="grid-template-columns: 5fr 3fr 4fr"] > * { margin-top: 0 !important; }
+    div[style*="grid-template-columns: 5fr 3fr 4fr"] > div { display: contents !important; }
+    div[style*="grid-template-columns: 5fr 3fr 4fr"] img { aspect-ratio: 4 / 5 !important; }
+    .hito b { font-size: 9px; }
+    div[style*="grid-template-columns: 3fr 2fr"] { grid-template-columns: 1fr !important; }
+    h1.big { font-size: 15vw !important; line-height: .92 !important; }
+    div[style*="gap: 14px 28px"] { grid-template-columns: 1fr !important; row-gap: 2px !important; }
+    div[style*="gap: 14px 28px"] > .mono { padding-top: 14px !important; }
+    h1.big span[style*="padding-left"] { padding-left: 0 !important; }
+    .eq-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 48px; }
+    .eq-fila { display: contents; }
+    .eq-fila img { aspect-ratio: 4 / 5 !important; width: 100%; }
+  }
+  @media (max-width: 760px) { .fila > * { grid-column: 1 / -1 !important; } }
+  .fila a { text-decoration: underline; text-underline-offset: 3px; }
+</style>
