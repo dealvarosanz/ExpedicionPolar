@@ -1,0 +1,68 @@
+---
+// Perfil de altitud en dos tramos: en bici (naranja, línea continua) y a pie (noche, punteado).
+// Cada tramo ocupa su propio panel para que el tramo a pie, mucho más corto, se lea bien.
+interface Hito { km: number; m: number; t: string; lado?: 'izq' | 'der'; menor?: boolean }
+interface Props {
+  bici: [number, number][]; pie: [number, number][];
+  hitosBici: Hito[]; hitosPie: Hito[];
+  tituloBici: string; tituloPie: string; pie_: string; lang?: 'es' | 'en';
+}
+const { bici, pie, hitosBici, hitosPie, tituloBici, tituloPie, pie_, lang = 'es' } = Astro.props;
+const MAX = 7200;
+const A = 0, B = 640, C = 680, D = 1000; // paneles en un lienzo de 1000 × 100
+const kmB = bici[bici.length - 1][0], kmP = pie[pie.length - 1][0];
+const xB = (k: number) => A + (k / kmB) * (B - A);
+const xP = (k: number) => C + (k / kmP) * (D - C);
+const y = (m: number) => 100 - (m / MAX) * 100;
+const linea = (pts: [number, number][], fx: (k: number) => number) => pts.map(([k, m], i) => `${i ? 'L' : 'M'}${fx(k).toFixed(1)},${y(m).toFixed(1)}`).join('');
+const dB = linea(bici, xB), dP = linea(pie, xP);
+const miles = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : '.');
+const guias = [1000, 2000, 3000, 4000, 5000, 6000, 7000];
+---
+<figure class="pr">
+  <div class="pr-caja">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      {guias.map((g) => <path d={`M0,${y(g)}H1000`} stroke="#101820" stroke-opacity=".12" stroke-width="1" vector-effect="non-scaling-stroke" />)}
+      <path d={`${dB}L${B},100L${A},100Z`} fill="#FE8D48" fill-opacity=".16" />
+      <path d={dB} fill="none" stroke="#FE8D48" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+      <path d={`${dP}L${D},100L${C},100Z`} fill="#101820" fill-opacity=".1" />
+      <path d={dP} fill="none" stroke="#101820" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+      <path d={`M${(B + C) / 2},0V100`} stroke="#101820" stroke-opacity=".5" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" />
+    </svg>
+    {guias.filter((g) => g % 2000 === 0 || g === 7000).map((g) => <span class="pr-g mono" style={`top: ${y(g)}%`}>{miles(g)} m</span>)}
+    {hitosBici.map((h) => (
+      <span class={`pr-pt ${h.lado ?? ''}`} style={`left: ${xB(h.km) / 10}%; top: ${y(h.m)}%`}><i></i><b>{h.t}<br>{miles(h.m)} m</b></span>
+    ))}
+    {hitosPie.map((h) => (
+      <span class={`pr-pt pie ${h.lado ?? ''} ${h.menor ? 'menor' : ''}`} style={`left: ${xP(h.km) / 10}%; top: ${y(h.m)}%`}><i></i><b>{h.t}<br>{miles(h.m)} m</b></span>
+    ))}
+  </div>
+  <div class="pr-ejes mono">
+    <span style={`width: ${B / 10}%`}>{tituloBici}</span>
+    <span style={`width: ${(D - C) / 10}%; margin-left: ${(C - B) / 10}%`}>{tituloPie}</span>
+  </div>
+  <figcaption class="mono">{pie_}</figcaption>
+</figure>
+
+<style>
+  .pr { margin: 0; }
+  .pr-caja { position: relative; height: clamp(220px, 24vw, 340px); margin-top: 56px; border-bottom: 1.5px solid #101820; }
+  .pr-caja svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pr-g { position: absolute; left: 0; transform: translateY(-120%); opacity: .55; font-size: 9px; }
+  .pr-pt { position: absolute; }
+  .pr-pt i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #A3C7D2; border: 3px solid #FE8D48; box-sizing: border-box; }
+  .pr-pt.pie i { border-color: #101820; width: 10px; height: 10px; left: -5px; top: -5px; border-width: 2.5px; }
+  .pr-pt b { position: absolute; bottom: 14px; left: 0; transform: translateX(-50%); font-family: 'Space Mono', monospace; font-weight: 400; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-align: center; line-height: 1.25; }
+  .pr-pt.der b { transform: none; text-align: left; left: -4px; }
+  .pr-pt.izq b { transform: translateX(-100%); text-align: right; left: 4px; }
+  .pr-ejes { display: flex; margin-top: 10px; }
+  .pr-ejes span { border-top: 2px solid currentColor; padding-top: 8px; }
+  .pr-ejes span:first-child { border-color: #FE8D48; }
+  figcaption { margin-top: 14px; }
+  @media (max-width: 760px) {
+    .pr-caja { height: 200px; }
+    .pr-pt b { font-size: 7.5px; bottom: 10px; }
+    .pr-pt.menor b { display: none; }
+    .pr-ejes { font-size: 8px; }
+  }
+</style>

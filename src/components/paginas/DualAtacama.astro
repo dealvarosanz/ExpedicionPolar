@@ -1,0 +1,438 @@
+---
+import Base from '../../layouts/Base.astro';
+import Video from '../Video.astro';
+import Mapa from '../Mapa.astro';
+import PerfilRuta from '../PerfilRuta.astro';
+import Idioma from '../Idioma.astro';
+import { perfilBici, perfilPie } from '../../data/dualAtacama.js';
+
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const T = (es: string, en_: string) => (en ? en_ : es);
+const ES = '/projects/joan-dual-atacama/', EN = '/en/projects/joan-dual-atacama/';
+const I = '/img/dual-atacama/';
+const bici = perfilBici.map(([k, m], i) => [k, i === 0 ? 0 : m] as [number, number]);
+
+const etapas = en ? [
+  ['Day 1', 'Bike', 'Caldera → Copiapó', '≈ 77 km · 0 → 390 m', 'Wet the wheel in the Pacific and head into the coastal desert.'],
+  ['Days 2–3', 'Bike', 'Copiapó → Laguna Santa Rosa', '≈ 153 km · 390 → 3,780 m', 'The big climb towards the cordillera. First night at altitude.'],
+  ['Day 4', 'Bike', 'Laguna Santa Rosa', 'Acclimatisation · 3,780 m', 'Salar de Maricunga and flamingos. An easy run at altitude.'],
+  ['Days 5–6', 'Bike', 'Santa Rosa → Laguna Verde', '≈ 105 km · up to ≈ 4,600 m', 'Across the Puna. Arrival at the hot springs of Laguna Verde.'],
+  ['Days 7–8', 'On foot', 'Laguna Verde', 'Acclimatisation · 4,350 m', 'The bike stays behind. Short runs and walks around the lagoon.'],
+  ['Day 9', 'On foot', 'Laguna Verde → Refugio Atacama', '≈ 22 km · 5,250 m', 'Running and walking up the high-altitude tracks.'],
+  ['Days 10–11', 'On foot', 'Refugio Atacama → Refugio Tejos', '5,825 m', 'Climb high, sleep low, then move up to the last hut.'],
+  ['Day 12', 'On foot', 'Summit of Ojos del Salado', '6,893 m', 'The final scramble and the way back down.'],
+  ['Day 13', '', 'Spare day', '', 'For the weather, the altitude or the body.'],
+] : [
+  ['Día 1', 'Bici', 'Caldera → Copiapó', '≈ 77 km · 0 → 390 m', 'Mojar la rueda en el Pacífico y adentrarse en el desierto costero.'],
+  ['Días 2–3', 'Bici', 'Copiapó → Laguna Santa Rosa', '≈ 153 km · 390 → 3.780 m', 'La gran subida hacia la cordillera. Primera noche en altura.'],
+  ['Día 4', 'Bici', 'Laguna Santa Rosa', 'Aclimatación · 3.780 m', 'Salar de Maricunga y flamencos. Una carrera suave en altura.'],
+  ['Días 5–6', 'Bici', 'Santa Rosa → Laguna Verde', '≈ 105 km · hasta ≈ 4.600 m', 'Cruzar la Puna. Llegada a las termas de Laguna Verde.'],
+  ['Días 7–8', 'A pie', 'Laguna Verde', 'Aclimatación · 4.350 m', 'Se queda la bici. Carreras cortas y caminatas alrededor de la laguna.'],
+  ['Día 9', 'A pie', 'Laguna Verde → Refugio Atacama', '≈ 22 km · 5.250 m', 'Corriendo y caminando por las pistas de altura.'],
+  ['Días 10–11', 'A pie', 'Refugio Atacama → Refugio Tejos', '5.825 m', 'Subir alto, dormir bajo, y pasar al último refugio.'],
+  ['Día 12', 'A pie', 'Cumbre del Ojos del Salado', '6.893 m', 'La trepada final y la vuelta.'],
+  ['Día 13', '', 'Día de reserva', '', 'Para el tiempo, la altura o el cuerpo.'],
+];
+
+const retos = en ? [
+  ['Altitude', 'Above 5,000 metres the body defends itself: headaches, sleepless nights, every step weighs more. Acclimatising means waiting, and waiting is also part of the summit.'],
+  ['Eating without a stomach', 'Joan eats little and often, because there is nowhere to store food. At altitude hunger disappears just when the body needs the most energy. Feeding himself will be one of his hardest tests, and one of the least visible.'],
+  ['Cold and wind', 'Sub-zero nights on the Puna and wind in his face for days on end. In the desert the sun burns by day and the cold bites by night.'],
+  ['The mind', 'Joan knows hospitals better than anyone. He knows what it is to wait, to endure and to start again. On Ojos del Salado that experience will be his best piece of kit.'],
+] : [
+  ['La altura', 'Por encima de los 5.000 metros el cuerpo se defiende: duele la cabeza, cuesta dormir, cada paso pesa. Aclimatarse es esperar, y esperar también es parte de la cumbre.'],
+  ['Comer sin estómago', 'Joan come poco y a menudo, porque no tiene dónde guardar la comida. En altura el hambre desaparece justo cuando el cuerpo más energía necesita. Alimentarse será una de sus pruebas más duras, y de las menos visibles.'],
+  ['El frío y el viento', 'Noches bajo cero en la Puna y viento en la cara durante días. En el desierto el sol quema de día y el frío muerde de noche.'],
+  ['La cabeza', 'Joan conoce los hospitales mejor que nadie. Sabe lo que es esperar, aguantar y volver a empezar. En el Ojos del Salado esa experiencia será su mejor equipo.'],
+];
+
+const chile = en ? [
+  ['A national icon', 'The highest volcano on Earth and the roof of Chile, told as a complete journey that starts at sea level.'],
+  ['A territory to discover', 'The Atacama Region beyond San Pedro: Caldera, Copiapó, Nevado Tres Cruces National Park, the Ruta de los Seismiles and Laguna Verde. Landscapes that have barely been filmed.'],
+  ['Nature and adventure travel', 'A route anyone can travel in sections, by bike, on foot or by 4x4, with mountain huts and hot springs along the way. The film makes people want to go.'],
+  ['A universal story', 'An athlete with no stomach, colon or rectum climbing to almost seven thousand metres. A story of resilience that needs no translation.'],
+  ['A crew that knows Chile', 'We filmed <em>Ah ya, Atacama</em> for Sernatur in 2019 and <em>Horizonte Norte</em>, by bike from Patagonia to Alaska.'],
+  ['Material for promotion', 'Beyond the documentary: short pieces for social media, stills from the whole journey, and Spanish and English versions.'],
+] : [
+  ['Un icono de país', 'El volcán más alto del mundo y el techo de Chile, contado como un viaje completo que empieza al nivel del mar.'],
+  ['Un territorio por descubrir', 'La Región de Atacama más allá de San Pedro: Caldera, Copiapó, el Parque Nacional Nevado Tres Cruces, la Ruta de los Seismiles y Laguna Verde. Paisajes muy poco filmados.'],
+  ['Turismo de naturaleza y aventura', 'Una ruta que cualquiera puede recorrer por tramos, en bici, a pie o en 4x4, con refugios y termas por el camino. La película da ganas de ir.'],
+  ['Una historia universal', 'Un atleta sin estómago, sin colon y sin recto que sube a casi siete mil metros. Una historia de superación que se entiende en cualquier idioma.'],
+  ['Un equipo que ya conoce Chile', 'Rodamos <em>Ah ya, Atacama</em> para Sernatur en 2019 y <em>Horizonte Norte</em>, en bicicleta de la Patagonia a Alaska.'],
+  ['Material para promoción', 'Además del documental: piezas cortas para redes, fotografía fija de todo el viaje y versiones en castellano e inglés.'],
+];
+
+const bts = [
+  [{ f: 'bts_fiordo', w: 750, h: 1000, alt: T('Cámara al hombro sobre el fiordo en la hora azul', 'Camera on the shoulder above the fjord at blue hour') }, { f: 'bts_frontal', w: 1000, h: 750, alt: T('Cámara con frontal en la hora azul', 'Camera operator with a headlamp at blue hour') }, { f: 'bts_reflejo', w: 1000, h: 750, alt: T('Rodando junto al lago con las montañas reflejadas', 'Filming by the lake with the mountains reflected') }],
+  [{ f: 'bts_sol', w: 1000, h: 750, alt: T('Cámara a contraluz al amanecer en la playa', 'Camera against the light at dawn on the beach') }, { f: 'bts_playa', w: 1000, h: 750, alt: T('Dos cámaras en la orilla al amanecer', 'Two camera operators on the shore at dawn') }, { f: 'bts_roca', w: 1000, h: 750, alt: T('El equipo descansando entre las rocas junto al mar', 'The crew resting among the rocks by the sea') }],
+];
+---
+<Base lang={lang} es={ES} en={EN} title={T('Joan Dual · Atacama. Del mar al volcán — Expedición Polar', 'Joan Dual · Atacama. From the sea to the volcano — Expedición Polar')} description={T('Documental en desarrollo: Joan Dual cruza Atacama en bici y a pie, del océano Pacífico a la cumbre del Ojos del Salado. Una producción de Expedición Polar.', 'Documentary in development: Joan Dual crosses the Atacama by bike and on foot, from the Pacific Ocean to the summit of Ojos del Salado. An Expedición Polar production.')} privada={true} og="/img/dual-atacama/hero_bunes.webp">
+<main>
+
+  <!-- PORTADA · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 28px; padding-bottom: 56px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 56px">
+        <a href={en ? '/en/' : '/'} aria-label="Expedición Polar"><img src="/img/logo/horizontal.webp" alt="Expedición Polar" style="height: 28px; width: auto"></a>
+        <Idioma lang={lang} es={ES} en={EN} />
+      </div>
+
+      <h1 class="big" style="margin: 0; font-size: clamp(56px, 10.6vw, 164px); line-height: 0.84">
+        {en ? <Fragment>
+          <span style="display: block">From the sea<span class="cap">A documentary by Álvaro Sanz<br>with Joan Dual</span></span>
+          <span style="display: block; padding-left: 10%">to the</span>
+          <span style="display: block; color: #FE8D48; padding-left: 24%">volcano</span>
+        </Fragment> : <Fragment>
+          <span style="display: block">Del mar<span class="cap">Un documental de Álvaro Sanz<br>con Joan Dual</span></span>
+          <span style="display: block; padding-left: 10%">al</span>
+          <span style="display: block; color: #FE8D48; padding-left: 24%">volcán</span>
+        </Fragment>}
+      </h1>
+
+      <div class="g12" style="margin-top: 48px; align-items: end">
+        <p style="margin: 0; grid-column: 1 / span 6; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; font-weight: 500">{T('Joan Dual cruza Atacama desde el océano Pacífico hasta la cumbre del volcán más alto del mundo.', 'Joan Dual crosses the Atacama from the Pacific Ocean to the summit of the highest volcano on Earth.')}<span class="mono" style="display: block; margin-top: 12px">Joan Dual · Atacama · {T('From the sea to the volcano', 'Del mar al volcán')}</span></p>
+        <div class="mono ficha" style="grid-column: 8 / span 5; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px">
+          <span>{T('Formato', 'Format')}</span><span>{T('Documental · 50\' aprox.', 'Documentary · approx. 50\'')}</span>
+          <span>{T('Estado', 'Status')}</span><span>{T('En desarrollo', 'In development')}</span>
+          <span>{T('Ruta', 'Route')}</span><span>{T('Caldera → Ojos del Salado · Chile', 'Caldera → Ojos del Salado · Chile')}</span>
+          <span>{T('Altitud', 'Altitude')}</span><span>{T('0 → 6.893 m', '0 → 6,893 m')}</span>
+          <span>{T('En bici', 'By bike')}</span><span>{T('≈ 335 km · Caldera → Laguna Verde', '≈ 335 km · Caldera → Laguna Verde')}</span>
+          <span>{T('A pie', 'On foot')}</span><span>{T('≈ 28 km · Laguna Verde → cumbre', '≈ 28 km · Laguna Verde → summit')}</span>
+          <span>{T('Producción', 'Production')}</span><span>Expedición Polar</span>
+        </div>
+      </div>
+    </div>
+    <img src={I + 'hero_bunes.webp'} alt={T('Joan corre por la orilla de la playa de Bunes al amanecer, entre dos paredes de roca', 'Joan runs along the shore of Bunes beach at dawn, between two rock walls')} style="display: block; width: 100%; height: clamp(420px, 56vw, 820px); object-fit: cover; object-position: 50% 62%">
+    <div class="wrap"><p class="mono" style="margin: 10px 0 0; text-transform: none; letter-spacing: .02em; font-size: 11px">{T('Playa de Bunes, Lofoten. El último amanecer de ÅLBØR, 2026.', 'Bunes beach, Lofoten. The last dawn of ÅLBØR, 2026.')}</p></div>
+  </section>
+
+  <!-- LA IDEA · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 96px; padding-bottom: 104px">
+      {en ? <p class="big" style="margin: 0; font-size: clamp(34px, 4.6vw, 70px); line-height: 0.92">ÅLBØR ended<span class="cap">The idea</span> at the sea.<span style="display: block; padding-left: 18%">This film</span><span style="display: block; padding-left: 18%; color: #FE8D48">begins there.</span></p> : <p class="big" style="margin: 0; font-size: clamp(34px, 4.6vw, 70px); line-height: 0.92">ÅLBØR terminó<span class="cap">La idea</span> en el mar.<span style="display: block; padding-left: 18%">Esta película</span><span style="display: block; padding-left: 18%; color: #FE8D48">empieza en él.</span></p>}
+
+      <div class="g12" style="margin-top: 64px; row-gap: 32px">
+        <p class="txt" style="grid-column: 7 / span 5" set:html={T('En 2026 rodamos <em>ÅLBØR</em> con Joan en las islas Lofoten: cinco días por encima del círculo polar, en bici y corriendo, que acababan al amanecer en la playa de Bunes. Era una película sobre su enfermedad y sobre cómo la convirtió en ganas de vivir. Esta es la siguiente, y ya no habla de la enfermedad. Habla de hacer.', 'In 2026 we filmed <em>ÅLBØR</em> with Joan in the Lofoten Islands: five days above the Arctic Circle, cycling and running, ending at dawn on Bunes beach. It was a film about his illness and about how he turned it into a will to live. This is the next one, and it is no longer about the illness. It is about doing.')} />
+      </div>
+
+      <div class="g12" style="margin-top: 72px; row-gap: 40px; align-items: start">
+        <img loading="lazy" src={I + 'at_carretera.webp'} alt={T('Una fotógrafa en mitad de una carretera del desierto, vista a través del parabrisas', 'A photographer in the middle of a desert road, seen through the windscreen')} width="1600" height="1067" style="grid-column: 1 / span 6; width: 100%; height: auto">
+        <div style="grid-column: 8 / span 5">
+          <span class="mono" style="display: block; margin-bottom: 14px">{T('El reto', 'The challenge')}</span>
+          <p class="txt" style="font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45">{T('Joan sale de la orilla del Pacífico, en Caldera, y pedalea por el desierto de Atacama hasta Laguna Verde, a 4.350 metros. Allí deja la bicicleta y sigue a pie, corriendo y caminando, hasta la cumbre del Ojos del Salado: 6.893 metros, el volcán más alto del mundo y el techo de Chile.', 'Joan sets off from the shore of the Pacific, in Caldera, and rides across the Atacama Desert to Laguna Verde, at 4,350 metres. There he leaves the bike behind and carries on on foot, running and walking, to the summit of Ojos del Salado: 6,893 metres, the highest volcano on Earth and the roof of Chile.')}</p>
+          <p class="txt" style="margin-top: 22px">{T('Del nivel del mar a casi siete mil metros, en unos trece días y con sus propias piernas.', 'From sea level to almost seven thousand metres, in about thirteen days and under his own steam.')}</p>
+        </div>
+      </div>
+
+      <div class="g12" style="margin-top: 96px">
+        <div style="grid-column: 2 / span 6">
+          <span class="mono" style="display: block; margin-bottom: 14px">{T('En palabras del director', 'In the director’s words')}</span>
+          <p class="txt">{T('A mí también me diagnosticaron poliposis adenomatosa familiar, la misma enfermedad que ha marcado la vida de Joan. Así nos conocimos, y así nació ÅLBØR.', 'I too was diagnosed with familial adenomatous polyposis, the same illness that has shaped Joan’s life. That is how we met, and that is how ÅLBØR was born.')}</p>
+          <p class="txt">{T('Después de Lofoten los dos teníamos claro que la siguiente película no podía mirar atrás. Quiero ver a Joan frente a algo enorme, sin explicaciones: él, el desierto y una montaña. Atacama ya la conozco; la rodé para Sernatur en 2019. Sé lo que da su luz.', 'After Lofoten we both knew the next film could not look back. I want to see Joan facing something huge, without explanations: him, the desert and a mountain. I already know the Atacama; I filmed it for Sernatur in 2019. I know what its light can give.')}</p>
+          <span class="mono" style="display: block; margin-top: 18px">Álvaro Sanz · {T('Director', 'Director')}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOAN · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-bottom: 104px">
+      <div class="g12" style="row-gap: 48px; align-items: start">
+        <img loading="lazy" src={I + 'joan_reflejo.webp'} alt={T('Joan Dual de espaldas, mirando las montañas reflejadas en el agua al atardecer', 'Joan Dual from behind, looking at the mountains reflected in the water at sunset')} style="grid-column: 1 / span 5; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 22% 50%">
+        <div style="grid-column: 7 / span 6; margin-top: 40px">
+          <div class="big" style="font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">Joan Dual<span class="cap">{T('Atleta de ultradistancia', 'Ultra-distance athlete')}</span></div>
+          <p class="txt" style="margin-top: 32px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4">{T('Joan tiene poliposis adenomatosa familiar, una enfermedad hereditaria que llena el intestino de pólipos. Por ella le han quitado el estómago, el colon y el recto.', 'Joan has familial adenomatous polyposis, a hereditary illness that fills the intestine with polyps. Because of it, his stomach, colon and rectum have been removed.')}</p>
+          <p class="txt" style="margin-top: 22px">{T('Y aun así compite en ultradistancia, corriendo y en bicicleta. Ha recorrido el mundo pedaleando, descubrió la carrera en Japón y ha contado su historia en un libro, que fue la base de ÅLBØR. Ha convertido la enfermedad en ganas de vivir.', 'And even so he competes in ultra-distance events, running and cycling. He has travelled the world by bike, discovered running in Japan and told his story in a book, which became the basis of ÅLBØR. He has turned his illness into a will to live.')}</p>
+          <p style="margin: 48px 0 0; font-family: 'Archivo', sans-serif; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.2; font-weight: 500; border-left: 3px solid #FE8D48; padding-left: 20px">{T('«Corres porque estás vivo.»', '“You run because you are alive.”')}<span class="mono" style="display: block; margin-top: 12px">{T('La última frase de ÅLBØR', 'The last line of ÅLBØR')}</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALELISMO · noche -->
+  <section class="sep" style="position: relative; background: #101820; color: #EEEDE7; overflow: hidden">
+    <img loading="lazy" src="/img/home/topo_noche.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; pointer-events: none">
+    <div class="wrap" style="position: relative; padding-top: 104px; padding-bottom: 104px">
+      <div class="mono" style="color: #A3C7D2">{T('Lo que falta', 'What is missing')}</div>
+      {en ? <p class="big" style="margin: 18px 0 0; font-size: clamp(40px, 6vw, 96px); line-height: 0.9">A desert<span style="display: block; padding-left: 12%; color: #FE8D48">with almost no water.</span><span style="display: block; padding-left: 4%">A mountain</span><span style="display: block; padding-left: 16%; color: #FE8D48">with almost no air.</span><span style="display: block; padding-left: 8%">A body</span><span style="display: block; padding-left: 20%; color: #FE8D48">with no stomach.</span></p> : <p class="big" style="margin: 18px 0 0; font-size: clamp(40px, 6vw, 96px); line-height: 0.9">Un desierto<span style="display: block; padding-left: 12%; color: #FE8D48">casi sin agua.</span><span style="display: block; padding-left: 4%">Una montaña</span><span style="display: block; padding-left: 16%; color: #FE8D48">casi sin aire.</span><span style="display: block; padding-left: 8%">Un cuerpo</span><span style="display: block; padding-left: 20%; color: #FE8D48">sin estómago.</span></p>}
+      <div class="g12" style="margin-top: 88px; row-gap: 48px">
+        <p class="txt" style="grid-column: 1 / span 4">{T('Atacama es el desierto no polar más árido del planeta. Pero bajo su suelo esperan semillas durante años. Cuando por fin llueve, el desierto florece: más de doscientas especies de flores sobre la arena.', 'The Atacama is the driest non-polar desert on the planet. Yet seeds wait beneath its ground for years. When rain finally comes, the desert flowers: more than two hundred species blooming on the sand.')}</p>
+        <p class="txt" style="grid-column: 5 / span 4; margin-top: 80px">{T('A 6.893 metros cada respiración trae menos de la mitad del oxígeno que junto al mar. Allí arriba el cuerpo tiene que aprender a vivir con menos.', 'At 6,893 metres every breath brings less than half the oxygen it does by the sea. Up there the body has to learn to live with less.')}</p>
+        <p class="txt" style="grid-column: 9 / span 4; margin-top: 160px">{T('Joan lleva años haciéndolo. Le quitaron órganos que casi todos damos por sentados, y su cuerpo aprendió a seguir con lo que quedó. Esta no es una película sobre lo que le falta, sino sobre todo lo que todavía puede hacer.', 'Joan has been doing it for years. He lost organs that most of us take for granted, and his body learned to carry on with what was left. This is not a film about what he is missing, but about everything he can still do.')}</p>
+      </div>
+      <div class="g12" style="margin-top: 96px; row-gap: 24px; align-items: end">
+        <p class="big" style="grid-column: 1 / span 7; margin: 0; font-size: clamp(28px, 3.4vw, 52px); line-height: 0.96">{T('En los tres sitios, la vida encuentra la manera.', 'In all three places, life finds a way.')}</p>
+        <p class="txt" style="grid-column: 9 / span 4" set:html={T('En los Andes, un ojo de agua es un manantial: el lugar donde nace un río. El volcán al que sube Joan lleva ese nombre. Del mar a los ojos de agua: un viaje hacia donde empieza todo.', 'In the Andes, an <em>ojo de agua</em> is a spring: the place where a river is born. The volcano Joan is climbing carries that name. From the sea to the springs: a journey to where everything begins.')} />
+      </div>
+    </div>
+  </section>
+
+  <!-- LA RUTA · hielo -->
+  <section style="position: relative; background: #A3C7D2">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="g12" style="row-gap: 32px; align-items: end">
+        <div class="big" style="grid-column: 1 / span 7; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">{T('La ruta', 'The route')}<span class="cap">{en ? <Fragment>Caldera → Ojos del Salado<br>0 → 6,893 m<br>≈ 13 days</Fragment> : <Fragment>Caldera → Ojos del Salado<br>0 → 6.893 m<br>≈ 13 días</Fragment>}</span></div>
+        <p class="txt" style="grid-column: 8 / span 5">{T('Toda la ruta está en la Región de Atacama. Dos tramos y un cambio de piel a 4.350 metros: hasta Laguna Verde, en bicicleta; desde allí, a pie.', 'The whole route lies within the Atacama Region. Two legs and a change of skin at 4,350 metres: by bike as far as Laguna Verde; from there, on foot.')}</p>
+      </div>
+
+      <div class="leyenda mono" style="margin-top: 48px">
+        <span><svg width="56" height="10" aria-hidden="true"><path d="M2,5H54" stroke="#FE8D48" stroke-width="4" stroke-linecap="round"/></svg>{T('En bici · ≈ 335 km · Caldera → Laguna Verde', 'By bike · ≈ 335 km · Caldera → Laguna Verde')}</span>
+        <span><svg width="56" height="10" aria-hidden="true"><path d="M3,5H54" stroke="#101820" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/></svg>{T('A pie · ≈ 28 km · Laguna Verde → cumbre', 'On foot · ≈ 28 km · Laguna Verde → summit')}</span>
+        <span><svg width="18" height="16" aria-hidden="true"><path d="M9,2L16,14H2Z" fill="none" stroke="#101820" stroke-width="2" stroke-linejoin="round"/></svg>{T('Volcán', 'Volcano')}</span>
+        <span><svg width="56" height="10" aria-hidden="true"><path d="M2,5H54" stroke="#101820" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/></svg>{T('Frontera Chile–Argentina', 'Chile–Argentina border')}</span>
+      </div>
+
+      <div style="margin: 24px 0 0"><Mapa src={I + 'mapa_atacama.svg'} alt={T('Mapa de curvas de nivel de la ruta, de Caldera, en la costa del Pacífico, a la cumbre del Ojos del Salado', 'Contour map of the route, from Caldera on the Pacific coast to the summit of Ojos del Salado')} etiquetas={en ? [
+        { x: 75, y: 369, t: 'Caldera', sub: '0 m · Start', lado: 'der' },
+        { x: 328, y: 541, t: 'Copiapó', sub: '390 m', lado: 'abajo' },
+        { x: 919, y: 381, t: 'Laguna Santa Rosa', sub: '≈ 3,780 m', lado: 'abajo' },
+        { x: 1272, y: 246, t: 'Laguna Verde', sub: '4,350 m · bike left behind', lado: 'arriba' },
+        { x: 1237, y: 394, t: 'Ojos del Salado', sub: '6,893 m · Summit', lado: 'abajo' },
+        { x: 1361, y: 350, t: 'Incahuasi', lado: 'abajo', menor: true },
+        { x: 937, y: 506, t: 'Copiapó volcano', lado: 'abajo', menor: true },
+        { x: 945, y: 292, t: 'Salar de Maricunga', lado: 'izq', menor: true },
+        { x: 16, y: 189, t: 'Pacific Ocean', lado: 'der', menor: true },
+        { x: 1420, y: 116, t: 'Argentina', lado: 'izq', menor: true },
+        { x: 1029, y: 645, t: 'Chile', lado: 'der', menor: true },
+      ] : [
+        { x: 75, y: 369, t: 'Caldera', sub: '0 m · Salida', lado: 'der' },
+        { x: 328, y: 541, t: 'Copiapó', sub: '390 m', lado: 'abajo' },
+        { x: 919, y: 381, t: 'Laguna Santa Rosa', sub: '≈ 3.780 m', lado: 'abajo' },
+        { x: 1272, y: 246, t: 'Laguna Verde', sub: '4.350 m · se deja la bici', lado: 'arriba' },
+        { x: 1237, y: 394, t: 'Ojos del Salado', sub: '6.893 m · Cumbre', lado: 'abajo' },
+        { x: 1361, y: 350, t: 'Incahuasi', lado: 'abajo', menor: true },
+        { x: 937, y: 506, t: 'Volcán Copiapó', lado: 'abajo', menor: true },
+        { x: 945, y: 292, t: 'Salar de Maricunga', lado: 'izq', menor: true },
+        { x: 16, y: 189, t: 'Océano Pacífico', lado: 'der', menor: true },
+        { x: 1420, y: 116, t: 'Argentina', lado: 'izq', menor: true },
+        { x: 1029, y: 645, t: 'Chile', lado: 'der', menor: true },
+      ]} pie={T('27°S · Región de Atacama, Chile · Curvas cada 250 m sobre modelo digital de elevación · Escala: 50 km · Trazado orientativo, a confirmar en la localización', '27°S · Atacama Region, Chile · Contours every 250 m from a digital elevation model · Scale: 50 km · Indicative route, to be confirmed on the recce')} /></div>
+
+      <PerfilRuta lang={lang} bici={bici} pie={perfilPie as [number, number][]}
+        hitosBici={[{ km: 0, m: 0, t: 'Caldera', lado: 'der' }, { km: 76.8, m: 390, t: 'Copiapó' }, { km: 230.1, m: 3780, t: 'Santa Rosa', lado: 'izq' }, { km: 335.7, m: 4350, t: 'Laguna Verde', lado: 'izq' }]}
+        hitosPie={[{ km: 22.2, m: 5250, t: 'Atacama', lado: 'izq' }, { km: 25.2, m: 5825, t: 'Tejos', lado: 'izq', menor: true }, { km: 27.9, m: 6893, t: T('Cumbre', 'Summit'), lado: 'izq' }]}
+        tituloBici={T('En bici · ≈ 335 km · ≈ +5.000 m', 'By bike · ≈ 335 km · ≈ +5,000 m')} tituloPie={T('A pie · ≈ 28 km · ≈ +2.550 m', 'On foot · ≈ 28 km · ≈ +2,550 m')}
+        pie_={T('Perfil de altitud orientativo, a partir del modelo digital de elevación · Cada tramo con su propia escala de distancia', 'Indicative altitude profile, from the digital elevation model · Each leg has its own distance scale')} />
+
+      <div class="g12" style="margin-top: 104px; row-gap: 56px; align-items: start">
+        <div style="grid-column: 1 / span 5">
+          <div class="big" style="font-size: clamp(34px, 4vw, 60px); line-height: 0.9; color: #FE8D48">{T('En bici', 'By bike')}<span class="cap" style="color: #101820">{en ? <Fragment>Caldera → Laguna Verde<br>≈ 335 km · 6 days</Fragment> : <Fragment>Caldera → Laguna Verde<br>≈ 335 km · 6 días</Fragment>}</span></div>
+          <p class="txt" style="margin-top: 28px">{T('Seis días de pedaleo, por pistas de ripio siempre que se pueda. Del Pacífico a Copiapó por el desierto costero; después, la larga subida hacia la cordillera hasta la Laguna Santa Rosa y el Salar de Maricunga, con flamencos a casi 3.800 metros, dentro del Parque Nacional Nevado Tres Cruces.', 'Six days of riding, on gravel tracks wherever possible. From the Pacific to Copiapó through the coastal desert; then the long climb towards the cordillera to Laguna Santa Rosa and the Salar de Maricunga, with flamingos at almost 3,800 metres, inside Nevado Tres Cruces National Park.')}</p>
+          <p class="txt">{T('El último tramo cruza la Puna por encima de los 4.500 metros hasta Laguna Verde, una laguna turquesa con aguas termales a 4.350. Pedalear despacio también es aclimatarse: cada noche, Joan duerme más alto.', 'The last leg crosses the Puna above 4,500 metres to Laguna Verde, a turquoise lagoon with hot springs at 4,350. Riding slowly is also acclimatising: each night, Joan sleeps higher.')}</p>
+        </div>
+        <div style="grid-column: 7 / span 6; margin-top: 80px">
+          <div class="big" style="font-size: clamp(34px, 4vw, 60px); line-height: 0.9">{T('A pie', 'On foot')}<span class="cap">{en ? <Fragment>Laguna Verde → summit<br>≈ 28 km · 7 days</Fragment> : <Fragment>Laguna Verde → cumbre<br>≈ 28 km · 7 días</Fragment>}</span></div>
+          <p class="txt" style="margin-top: 28px">{T('En Laguna Verde, Joan deja la bicicleta. Desde allí sigue a pie: corriendo por las pistas de altura hasta el Refugio Atacama, a 5.250 metros, y caminando hasta el Refugio Tejos, a 5.825. Varios días subiendo y bajando para aclimatarse antes del intento de cumbre.', 'At Laguna Verde, Joan leaves the bike behind. From there he carries on on foot: running up the high tracks to Refugio Atacama, at 5,250 metres, and walking to Refugio Tejos, at 5,825. Several days of going up and coming down to acclimatise before the summit attempt.')}</p>
+          <p class="txt">{T('La ruta normal no es técnica: es caminar, salvo una trepada corta de roca suelta justo antes de la cima. Lo difícil es la altura, el frío y el viento. Joan irá con guía de montaña, y el equipo de rodaje, con apoyo en 4x4 hasta los refugios.', 'The normal route is not technical: it is walking, apart from a short scramble on loose rock just below the top. What makes it hard is the altitude, the cold and the wind. Joan will go with a mountain guide, and the film crew will have 4x4 support up to the huts.')}</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 88px"><Mapa src={I + 'mapa_volcan.svg'} alt={T('Detalle del tramo a pie, de Laguna Verde a la cumbre del Ojos del Salado', 'Detail of the leg on foot, from Laguna Verde to the summit of Ojos del Salado')} etiquetas={en ? [
+        { x: 888, y: 109, t: 'Laguna Verde', sub: '4,350 m · the bike stays here', lado: 'der' },
+        { x: 725, y: 495, t: 'Refugio Atacama', sub: '5,250 m', lado: 'izq' },
+        { x: 736, y: 558, t: 'Refugio Tejos', sub: '5,825 m', lado: 'izq' },
+        { x: 744, y: 614, t: 'Ojos del Salado', sub: '6,893 m · Summit', lado: 'abajo' },
+        { x: 249, y: 589, t: 'Nevado Tres Cruces', lado: 'arriba', menor: true },
+        { x: 861, y: 495, t: 'El Muerto', lado: 'der', menor: true },
+        { x: 1250, y: 435, t: 'Incahuasi', lado: 'abajo', menor: true },
+        { x: 1319, y: 170, t: 'San Francisco', lado: 'abajo', menor: true },
+        { x: 100, y: 300, t: 'From Copiapó · Route 31', lado: 'arriba', menor: true },
+      ] : [
+        { x: 888, y: 109, t: 'Laguna Verde', sub: '4.350 m · aquí se queda la bici', lado: 'der' },
+        { x: 725, y: 495, t: 'Refugio Atacama', sub: '5.250 m', lado: 'izq' },
+        { x: 736, y: 558, t: 'Refugio Tejos', sub: '5.825 m', lado: 'izq' },
+        { x: 744, y: 614, t: 'Ojos del Salado', sub: '6.893 m · Cumbre', lado: 'abajo' },
+        { x: 249, y: 589, t: 'Nevado Tres Cruces', lado: 'arriba', menor: true },
+        { x: 861, y: 495, t: 'El Muerto', lado: 'der', menor: true },
+        { x: 1250, y: 435, t: 'Incahuasi', lado: 'abajo', menor: true },
+        { x: 1319, y: 170, t: 'San Francisco', lado: 'abajo', menor: true },
+        { x: 100, y: 300, t: 'Desde Copiapó · Ruta 31', lado: 'arriba', menor: true },
+      ]} pie={T('Detalle del tramo a pie · Curvas cada 100 m · Escala: 10 km · Trazado orientativo', 'Detail of the leg on foot · Contours every 100 m · Scale: 10 km · Indicative route')} /></div>
+
+      <div style="margin-top: 96px">
+        <div class="mono rule" style="margin-bottom: 8px">{en ? <Fragment><span>Stages</span><span>Indicative plan</span></Fragment> : <Fragment><span>Etapas</span><span>Plan orientativo</span></Fragment>}</div>
+        {etapas.map((e) => (
+          <div class="g12 etapa" style="padding: 18px 0; border-top: 1px solid rgba(16,24,32,.45); row-gap: 6px; align-items: baseline">
+            <div class="mono" style="grid-column: 1 / span 2">{e[0]}</div>
+            <div class="mono" style="grid-column: 3 / span 1">{e[1] && <span class={`tag ${e[1] === 'Bici' || e[1] === 'Bike' ? 'tb' : 'tp'}`}>{e[1]}</span>}</div>
+            <div style="grid-column: 4 / span 4; font-weight: 600">{e[2]}<span class="mono" style="display: block; margin-top: 4px; font-weight: 400">{e[3]}</span></div>
+            <p class="txt" style="grid-column: 8 / span 5; margin: 0; font-size: 16px; line-height: 1.5">{e[4]}</p>
+          </div>
+        ))}
+        <p class="mono" style="margin: 18px 0 0; text-transform: none; letter-spacing: .02em; font-size: 11px">{T('Plan orientativo. Se ajustará con un guía de montaña local, un médico especialista en altura y el equipo médico de Joan.', 'Indicative plan. It will be adjusted with a local mountain guide, a high-altitude medicine specialist and Joan’s medical team.')}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPERACIÓN · naranja -->
+  <section style="position: relative; background: #FE8D48; overflow: hidden">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="big" style="font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">{T('La cumbre de Joan', 'Joan’s summit')}<span class="cap">{T('Superación', 'Resilience')}</span></div>
+      <p class="big" style="margin: 56px 0 0; font-size: clamp(28px, 3.4vw, 52px); line-height: 0.96; max-width: 1100px">{T('Aquí no hay récord que batir. Solo una pregunta: hasta dónde llega un cuerpo que aprendió a vivir con menos.', 'There is no record to break here. Just one question: how far can a body go that has learned to live with less.')}</p>
+      <div class="g12 retos" style="margin-top: 72px; row-gap: 40px">
+        {retos.map((r, i) => (
+          <div style={`grid-column: ${i % 2 ? '7 / span 5' : '1 / span 5'}; ${i % 2 ? 'margin-top: 60px' : ''}`}>
+            <span class="mono" style="display: block; border-top: 2px solid #101820; padding-top: 12px; margin-bottom: 12px">{r[0]}</span>
+            <p class="txt">{r[1]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 0">
+      <img loading="lazy" src={I + 'joan_frontal.webp'} alt={T('Joan camina con el frontal encendido en la hora azul, con una montaña nevada detrás', 'Joan walks with his headlamp on at blue hour, a snowy mountain behind him')} style="display: block; width: 100%; height: clamp(360px, 40vw, 600px); object-fit: cover">
+      <img loading="lazy" src={I + 'aurora.webp'} alt={T('Aurora boreal sobre las montañas y el hielo del fiordo', 'Northern lights over the mountains and the ice of the fjord')} style="display: block; width: 100%; height: clamp(360px, 40vw, 600px); object-fit: cover">
+    </div>
+  </section>
+
+  <!-- ÅLBØR · noche -->
+  <section style="position: relative; background: #101820; color: #EEEDE7">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="mono" style="color: #A3C7D2">{T('De dónde venimos', 'Where we come from')}</div>
+      <div class="g12" style="margin-top: 14px; row-gap: 32px; align-items: end">
+        <div class="big" style="grid-column: 1 / span 6; font-size: clamp(56px, 8vw, 128px); line-height: 0.84; color: #FE8D48">ÅLBØR<span class="cap" style="color: #A3C7D2">{en ? <Fragment>Lofoten · 2026<br>5'47''</Fragment> : <Fragment>Lofoten · 2026<br>5'47''</Fragment>}</span></div>
+        <p class="txt" style="grid-column: 8 / span 5">{T('Cinco días con Joan por encima del círculo polar, en bici y corriendo, en la hora azul, cuando el día y la noche se confunden. Un corto documental para Fujifilm, rodado íntegramente con la cámara de cine ETERNA 55, con estreno mundial en Fujikina, en Madrid.', 'Five days with Joan above the Arctic Circle, cycling and running, at blue hour, when day and night blur into one. A documentary short for Fujifilm, shot entirely on the ETERNA 55 cinema camera, with its world premiere at Fujikina, in Madrid.')}</p>
+      </div>
+      <div style="margin-top: 56px">
+        <Video id="1238365478" img="/img/proyectos/albor.webp" alt={T('Joan Dual frente al fiordo con las montañas reflejadas, Lofoten', 'Joan Dual facing the fjord with the mountains reflected, Lofoten')} label={T('Ver ÅLBØR', 'Watch ÅLBØR')} />
+      </div>
+      <p class="mono" style="margin: 18px 0 0; color: #A3C7D2; line-height: 1.6">{T('Dirección Álvaro Sanz · Guion Álvaro Sanz y Joan Dual · Cámaras Laia Gil y Andrea Font · Montaje Fran Tudela · Color Joan Roig · Sonido Matíes Palau · Voz Alba da Virgi', 'Directed by Álvaro Sanz · Written by Álvaro Sanz and Joan Dual · Camera Laia Gil and Andrea Font · Editing Fran Tudela · Colour Joan Roig · Sound Matíes Palau · Voice Alba da Virgi')}</p>
+    </div>
+  </section>
+
+  <!-- AH YA, ATACAMA · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="g12" style="row-gap: 32px; align-items: end">
+        <div style="grid-column: 1 / span 7">
+          <div class="mono">{T('Ya rodamos Atacama', 'We have filmed the Atacama before')}</div>
+          <div class="big" style="margin-top: 14px; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">Ah ya,<br>Atacama<span class="cap">{en ? <Fragment>Chile · 2019<br>6'27''<br>For Sernatur</Fragment> : <Fragment>Chile · 2019<br>6'27''<br>Para Sernatur</Fragment>}</span></div>
+        </div>
+        <p class="txt" style="grid-column: 8 / span 5">{T('En 2019 rodamos Atacama para Sernatur: cuatro fotógrafos, un coche y el desierto, sin un rumbo claro. Conocemos el territorio, su luz y su logística, y sabemos rodar en él.', 'In 2019 we filmed the Atacama for Sernatur: four photographers, a car and the desert, with no clear destination. We know the territory, its light and its logistics, and we know how to film there.')}</p>
+      </div>
+      <div style="margin-top: 56px">
+        <Video id="680969118" img="/img/proyectos/atacama.webp" alt={T('Dos siluetas sobre un coche abandonado al atardecer, Atacama', 'Two silhouettes on an abandoned car at sunset, Atacama')} label={T('Ver Ah ya, Atacama', 'Watch Ah ya, Atacama')} />
+      </div>
+      <div style="display: grid; grid-template-columns: 4fr 3fr 4fr; gap: 12px; margin-top: 64px; align-items: start">
+        <div style="display: grid; gap: 12px">
+          <img loading="lazy" src={I + 'at_salar.webp'} alt={T('Una mujer se baña en una laguna turquesa en medio del salar', 'A woman bathes in a turquoise pool in the middle of the salt flat')} style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+          <img loading="lazy" src={I + 'at_prismaticos.webp'} alt={T('Mirando con prismáticos junto a una laguna altiplánica', 'Looking through binoculars beside a high-altitude lagoon')} style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+          <img loading="lazy" src={I + 'at_agua.webp'} alt={T('Una viajera camina por el agua turquesa del salar', 'A traveller walks through the turquoise water of the salt flat')} style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+        </div>
+        <div style="display: grid; gap: 12px; margin-top: 80px">
+          <img loading="lazy" src={I + 'at_camara.webp'} alt={T('Una fotógrafa con su cámara junto a la laguna, el pelo al viento', 'A photographer with her camera by the lagoon, her hair in the wind')} style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover">
+          <img loading="lazy" src={I + 'at_viento.webp'} alt={T('Silueta con un pañuelo al viento al atardecer', 'Silhouette with a scarf in the wind at sunset')} style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+        </div>
+        <div style="display: grid; gap: 12px; margin-top: 30px">
+          <img loading="lazy" src={I + 'at_mapa.webp'} alt={T('Tres viajeros estudian un mapa sobre el capó', 'Three travellers study a map on the bonnet')} style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover">
+          <img loading="lazy" src={I + 'at_noche.webp'} alt={T('Siluetas al anochecer junto a los faros del coche', 'Silhouettes at dusk by the car headlights')} style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover">
+        </div>
+      </div>
+      <p class="mono" style="margin: 20px 0 0">{T('Ah ya, Atacama · Chile, 2019', 'Ah ya, Atacama · Chile, 2019')}</p>
+    </div>
+  </section>
+
+  <!-- TRATAMIENTO · noche -->
+  <section style="position: relative; background: #101820; color: #EEEDE7">
+    <img loading="lazy" src="/img/home/topo_hielo.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.12; pointer-events: none">
+    <div class="wrap" style="position: relative; padding-top: 104px; padding-bottom: 104px">
+      <div class="mono" style="display: flex; justify-content: space-between; border-bottom: 2px solid #EEEDE7; padding-bottom: 12px; margin-bottom: 72px">{en ? <Fragment><span>Visual approach</span><span>Camera · light · time</span></Fragment> : <Fragment><span>Tratamiento audiovisual</span><span>Cámara · luz · tiempo</span></Fragment>}</div>
+      {en ? <p class="big" style="margin: 0; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.92; color: #FE8D48">We do not explain<span style="display: block; padding-left: 12%">the illness.</span><span style="display: block; padding-left: 30%; color: #EEEDE7">We show</span><span style="display: block; padding-left: 30%; color: #EEEDE7">what he does.</span></p> : <p class="big" style="margin: 0; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.92; color: #FE8D48">No explicamos<span style="display: block; padding-left: 12%">la enfermedad.</span><span style="display: block; padding-left: 30%; color: #EEEDE7">Enseñamos</span><span style="display: block; padding-left: 30%; color: #EEEDE7">lo que hace.</span></p>}
+      <div class="g12" style="margin-top: 88px; row-gap: 48px">
+        <p class="txt" style="grid-column: 1 / span 4">{T('Calidad de cine y mirada cinematográfica, como en ÅLBØR. Cada plano está pensado, aunque se ruede a cinco mil metros y con viento.', 'Cinema quality and a cinematic eye, as in ÅLBØR. Every shot is thought through, even at five thousand metres in the wind.')}</p>
+        <p class="txt" style="grid-column: 5 / span 4; margin-top: 80px">{T('El desierto es coprotagonista: la luz dura del mediodía, la hora azul sobre los salares y algunos de los cielos nocturnos más limpios del planeta.', 'The desert shares the lead: the hard midday light, blue hour over the salt flats and some of the clearest night skies on the planet.')}</p>
+        <p class="txt" style="grid-column: 9 / span 4; margin-top: 160px">{T('Pegados a Joan, respetando sus silencios. Una voz íntima, como en ÅLBØR, y las palabras justas. Que el paisaje y su cuerpo cuenten el resto.', 'Close to Joan, respecting his silences. An intimate voice, as in ÅLBØR, and only the words that matter. Let the landscape and his body tell the rest.')}</p>
+      </div>
+      <div class="eq-fotos">
+        {bts.map((fila) => (
+          <div class="eq-fila">
+            {fila.map((e) => (
+              <img src={`${I}${e.f}.webp`} alt={e.alt} width={e.w} height={e.h} loading="lazy" style={`flex: ${(e.w / e.h).toFixed(4)} 1 0; aspect-ratio: ${e.w} / ${e.h}`}>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="mono" style="margin: 14px 0 0; color: #A3C7D2">{T('Rodaje de ÅLBØR · Lofoten, 2026', 'Filming ÅLBØR · Lofoten, 2026')}</p>
+    </div>
+  </section>
+
+  <!-- POR QUÉ CHILE · hielo -->
+  <section style="position: relative; background: #A3C7D2">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="big" style="font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">{T('Por qué Chile', 'Why Chile')}<span class="cap">{T('Lo que la película aporta', 'What the film brings')}</span></div>
+      <div style="margin-top: 64px">
+        {chile.map((r) => (
+          <div class="g12 fila" style="padding: 26px 0; border-top: 1px solid currentColor; row-gap: 10px; align-items: start">
+            <div class="mono" style="grid-column: 1 / span 4">{r[0]}</div>
+            <p class="txt" style="grid-column: 5 / span 7; margin: 0; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5" set:html={r[1]} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+      <div class="g12" style="row-gap: 40px; align-items: start">
+        <div class="big" style="grid-column: 1 / span 5; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">{T('El equipo', 'The team')}</div>
+        <div class="ficha2" style="grid-column: 7 / span 6; display: grid; grid-template-columns: auto 1fr; gap: 14px 28px; font-size: 18px; line-height: 1.35">
+          <span class="mono" style="padding-top: 5px">{T('Con', 'With')}</span><span>Joan Dual</span>
+          <span class="mono" style="padding-top: 5px">{T('Dirección', 'Director')}</span><span>Álvaro Sanz</span>
+          <span class="mono" style="padding-top: 5px">{T('Producción', 'Production')}</span><span>Expedición Polar</span>
+          <span class="mono" style="padding-top: 5px">{T('Rodaje', 'Filming')}</span><span>{T('Región de Atacama, Chile', 'Atacama Region, Chile')}</span>
+        </div>
+      </div>
+      <div class="g12" style="margin-top: 72px; row-gap: 32px; font-size: 16px; line-height: 1.5">
+        <p class="txt" style="grid-column: 1 / span 5" set:html={T('<span class="mono" style="display: block; margin-bottom: 8px">Álvaro Sanz · Dirección</span>Veinticinco años rodando la relación del ser humano con la naturaleza: la Antártida, Alaska, el Himalaya, Atacama. Ha dirigido <em>ÅLBØR</em>, <em>Horizonte Norte</em> y <em>La cumbre es el camino</em>, Mejor película en el BCN Sports Film Festival.', '<span class="mono" style="display: block; margin-bottom: 8px">Álvaro Sanz · Director</span>Twenty-five years filming the relationship between people and nature: Antarctica, Alaska, the Himalayas, the Atacama. He has directed <em>ÅLBØR</em>, <em>Horizonte Norte</em> and <em>La cumbre es el camino</em>, Best Film at the BCN Sports Film Festival.')} />
+        <p class="txt" style="grid-column: 7 / span 5; margin-top: 0" set:html={T('<span class="mono" style="display: block; margin-bottom: 8px">Joan Dual · Protagonista</span>Atleta de ultradistancia en bici y a pie. Vive sin estómago, sin colon y sin recto, y sigue en movimiento. Coguionista de <em>ÅLBØR</em>.', '<span class="mono" style="display: block; margin-bottom: 8px">Joan Dual · Protagonist</span>Ultra-distance athlete on the bike and on foot. He lives without a stomach, colon or rectum, and keeps on moving. Co-writer of <em>ÅLBØR</em>.')} />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO · hielo -->
+  <section style="position: relative; background: #A3C7D2">
+    <div class="wrap" style="padding-top: 72px; padding-bottom: 80px">
+      <div class="mono" style="display: flex; justify-content: space-between; margin-bottom: 18px"><span>{T('Hablemos del proyecto', 'Let’s talk about the project')}</span><span>Expedición Polar SL</span></div>
+      <a class="big" href="mailto:hola@expedicionpolar.com" style="display: block; text-decoration: none; font-size: clamp(36px, 5.6vw, 84px); line-height: 0.88; overflow-wrap: anywhere">hola@<span style="padding-left: 14%">expedicion</span><span style="padding-left: 40%">polar.com</span></a>
+    </div>
+  </section>
+
+  <footer style="position: relative; background: #101820; color: #EEEDE7">
+    <div class="wrap" style="padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+      <img src="/img/logo/simbolo.webp" alt={T('Símbolo Expedición Polar', 'Expedición Polar symbol')} style="width: 110px; height: auto">
+      <div class="mono">© 2026 Expedición Polar SL</div>
+    </div>
+  </footer>
+</main>
+</Base>
+
+<style>
+  .leyenda { display: flex; flex-wrap: wrap; gap: 14px 36px; }
+  .leyenda span { display: inline-flex; align-items: center; gap: 10px; }
+  .tag { display: inline-block; padding: 3px 7px 2px; border: 1.5px solid #101820; }
+  .tag.tb { background: #FE8D48; border-color: #FE8D48; }
+  .eq-fotos { margin-top: 88px; display: flex; flex-direction: column; gap: 8px; }
+  .eq-fila { display: flex; gap: 8px; }
+  .eq-fila img { height: auto; min-width: 0; object-fit: cover; }
+  @media (max-width: 760px) {
+    h1.big { font-size: 17vw !important; line-height: .9 !important; }
+    h1.big span[style*="padding-left"] { padding-left: 0 !important; }
+    p.big span[style*="padding-left"] { padding-left: 0 !important; }
+    .ficha { grid-template-columns: auto 1fr !important; }
+    .ficha2 { grid-template-columns: 1fr !important; row-gap: 2px !important; }
+    .ficha2 > .mono { padding-top: 14px !important; }
+    div[style*="grid-template-columns: 4fr 3fr 4fr"] { grid-template-columns: 1fr 1fr !important; }
+    div[style*="grid-template-columns: 4fr 3fr 4fr"] > * { margin-top: 0 !important; }
+    div[style*="grid-template-columns: 4fr 3fr 4fr"] > div { display: contents !important; }
+    div[style*="grid-template-columns: 4fr 3fr 4fr"] img { aspect-ratio: 4 / 5 !important; }
+    div[style*="grid-template-columns: 3fr 2fr"] { grid-template-columns: 1fr !important; }
+    .eq-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 48px; }
+    .eq-fila { display: contents; }
+    .eq-fila img { aspect-ratio: 4 / 5 !important; width: 100%; }
+    .etapa > * { grid-column: 1 / -1 !important; }
+  }
+</style>
