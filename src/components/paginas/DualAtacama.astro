@@ -106,16 +106,16 @@ const bts = [
       </div>
     </div>
     <img src={I + 'hero_bunes.webp'} alt={T('Joan corre por la orilla de la playa de Bunes al amanecer, entre dos paredes de roca', 'Joan runs along the shore of Bunes beach at dawn, between two rock walls')} style="display: block; width: 100%; height: clamp(420px, 56vw, 820px); object-fit: cover; object-position: 50% 62%">
-    <div class="wrap"><p class="mono" style="margin: 10px 0 0; text-transform: none; letter-spacing: .02em; font-size: 11px">{T('Playa de Bunes, Lofoten. El último amanecer de ÅLBØR, 2026.', 'Bunes beach, Lofoten. The last dawn of ÅLBØR, 2026.')}</p></div>
+    <div class="wrap"><p class="mono" style="margin: 10px 0 0; text-transform: none; letter-spacing: .02em; font-size: 11px">{T('Joan Dual en la playa de Bunes. Lofoten, 2026.', 'Joan Dual on Bunes beach. Lofoten, 2026.')}</p></div>
   </section>
 
   <!-- LA IDEA · nieve -->
   <section style="position: relative">
     <div class="wrap" style="padding-top: 96px; padding-bottom: 104px">
-      {en ? <p class="big" style="margin: 0; font-size: clamp(34px, 4.6vw, 70px); line-height: 0.92">ÅLBØR ended<span class="cap">The idea</span> at the sea.<span style="display: block; padding-left: 18%">This film</span><span style="display: block; padding-left: 18%; color: #FE8D48">begins there.</span></p> : <p class="big" style="margin: 0; font-size: clamp(34px, 4.6vw, 70px); line-height: 0.92">ÅLBØR terminó<span class="cap">La idea</span> en el mar.<span style="display: block; padding-left: 18%">Esta película</span><span style="display: block; padding-left: 18%; color: #FE8D48">empieza en él.</span></p>}
+      {en ? <p class="big" style="margin: 0; font-size: clamp(34px, 4.6vw, 70px); line-height: 0.92">It begins<span class="cap">The idea</span> at the sea.<span style="display: block; padding-left: 18%">It ends on the rim</span><span style="display: block; padding-left: 18%; color: #FE8D48">of a volcano.</span></p> : <p class="big" style="margin: 0; font-size: clamp(34px, 4.6vw, 70px); line-height: 0.92">Empieza<span class="cap">La idea</span> en el mar.<span style="display: block; padding-left: 18%">Termina en el borde</span><span style="display: block; padding-left: 18%; color: #FE8D48">de un volcán.</span></p>}
 
       <div class="g12" style="margin-top: 64px; row-gap: 32px">
-        <p class="txt" style="grid-column: 7 / span 5" set:html={T('En 2026 rodamos <em>ÅLBØR</em> con Joan en las islas Lofoten: cinco días por encima del círculo polar, en bici y corriendo, que acababan al amanecer en la playa de Bunes. Era una película sobre su enfermedad y sobre cómo la convirtió en ganas de vivir. Esta es la siguiente, y ya no habla de la enfermedad. Habla de hacer.', 'In 2026 we filmed <em>ÅLBØR</em> with Joan in the Lofoten Islands: five days above the Arctic Circle, cycling and running, ending at dawn on Bunes beach. It was a film about his illness and about how he turned it into a will to live. This is the next one, and it is no longer about the illness. It is about doing.')} />
+        <p class="txt" style="grid-column: 7 / span 5">{T('Joan Dual vive sin estómago, sin colon y sin recto, y sigue en movimiento. Esta película no habla de su enfermedad. Habla de lo que hace con su cuerpo: llevarlo del nivel del mar a casi siete mil metros.', 'Joan Dual lives without a stomach, colon or rectum, and keeps on moving. This film is not about his illness. It is about what he does with his body: taking it from sea level to almost seven thousand metres.')}</p>
       </div>
 
       <div class="g12" style="margin-top: 72px; row-gap: 40px; align-items: start">
@@ -127,12 +127,16 @@ const bts = [
         </div>
       </div>
 
-      <div class="g12" style="margin-top: 96px">
-        <div style="grid-column: 2 / span 6">
+      <div class="g12 director" style="margin-top: 104px; row-gap: 32px; align-items: center">
+        <figure style="grid-column: 1 / span 5; margin: 0">
+          <img loading="lazy" src={I + 'alvaro.webp'} alt={T('Álvaro Sanz con su cámara en la montaña', 'Álvaro Sanz with his camera in the mountains')} width="1200" height="792" style="display: block; width: 100%; height: auto">
+          <figcaption class="mono" style="margin-top: 10px">Álvaro Sanz · {T('Director', 'Director')}</figcaption>
+        </figure>
+        <div style="grid-column: 7 / span 6">
           <span class="mono" style="display: block; margin-bottom: 14px">{T('En palabras del director', 'In the director’s words')}</span>
-          <p class="txt">{T('A mí también me diagnosticaron poliposis adenomatosa familiar, la misma enfermedad que ha marcado la vida de Joan. Así nos conocimos, y así nació ÅLBØR.', 'I too was diagnosed with familial adenomatous polyposis, the same illness that has shaped Joan’s life. That is how we met, and that is how ÅLBØR was born.')}</p>
-          <p class="txt">{T('Después de Lofoten los dos teníamos claro que la siguiente película no podía mirar atrás. Quiero ver a Joan frente a algo enorme, sin explicaciones: él, el desierto y una montaña. Atacama ya la conozco; la rodé para Sernatur en 2019. Sé lo que da su luz.', 'After Lofoten we both knew the next film could not look back. I want to see Joan facing something huge, without explanations: him, the desert and a mountain. I already know the Atacama; I filmed it for Sernatur in 2019. I know what its light can give.')}</p>
-          <span class="mono" style="display: block; margin-top: 18px">Álvaro Sanz · {T('Director', 'Director')}</span>
+          <p class="txt" style="font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45">{T('A mí también me diagnosticaron poliposis adenomatosa familiar, la misma enfermedad que ha marcado la vida de Joan. Ahí entendí que nuestros caminos no se habían cruzado por casualidad.', 'I too was diagnosed with familial adenomatous polyposis, the same illness that has shaped Joan’s life. That is when I understood that our paths had not crossed by chance.')}</p>
+          <p class="txt">{T('Quiero ver a Joan frente a algo enorme, sin explicaciones: él, el desierto y una montaña. Atacama ya la conozco; la rodé para Sernatur en 2019. Sé lo que da su luz.', 'I want to see Joan facing something huge, without explanations: him, the desert and a mountain. I already know the Atacama; I filmed it for Sernatur in 2019. I know what its light can give.')}</p>
+          <span class="mono" style="display: block; margin-top: 18px">— Álvaro Sanz</span>
         </div>
       </div>
     </div>
@@ -146,8 +150,8 @@ const bts = [
         <div style="grid-column: 7 / span 6; margin-top: 40px">
           <div class="big" style="font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">Joan Dual<span class="cap">{T('Atleta de ultradistancia', 'Ultra-distance athlete')}</span></div>
           <p class="txt" style="margin-top: 32px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4">{T('Joan tiene poliposis adenomatosa familiar, una enfermedad hereditaria que llena el intestino de pólipos. Por ella le han quitado el estómago, el colon y el recto.', 'Joan has familial adenomatous polyposis, a hereditary illness that fills the intestine with polyps. Because of it, his stomach, colon and rectum have been removed.')}</p>
-          <p class="txt" style="margin-top: 22px">{T('Y aun así compite en ultradistancia, corriendo y en bicicleta. Ha recorrido el mundo pedaleando, descubrió la carrera en Japón y ha contado su historia en un libro, que fue la base de ÅLBØR. Ha convertido la enfermedad en ganas de vivir.', 'And even so he competes in ultra-distance events, running and cycling. He has travelled the world by bike, discovered running in Japan and told his story in a book, which became the basis of ÅLBØR. He has turned his illness into a will to live.')}</p>
-          <p style="margin: 48px 0 0; font-family: 'Archivo', sans-serif; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.2; font-weight: 500; border-left: 3px solid #FE8D48; padding-left: 20px">{T('«Corres porque estás vivo.»', '“You run because you are alive.”')}<span class="mono" style="display: block; margin-top: 12px">{T('La última frase de ÅLBØR', 'The last line of ÅLBØR')}</span></p>
+          <p class="txt" style="margin-top: 22px">{T('Y aun así compite en ultradistancia, corriendo y en bicicleta. Ha recorrido el mundo pedaleando, descubrió la carrera en Japón y ha contado su historia en un libro. Ha convertido la enfermedad en ganas de vivir.', 'And even so he competes in ultra-distance events, running and cycling. He has travelled the world by bike, discovered running in Japan and told his story in a book. He has turned his illness into a will to live.')}</p>
+          <p style="margin: 48px 0 0; font-family: 'Archivo', sans-serif; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.2; font-weight: 500; border-left: 3px solid #FE8D48; padding-left: 20px">{T('«Corro porque estoy vivo.»', '“I run because I am alive.”')}<span class="mono" style="display: block; margin-top: 12px">Joan Dual</span></p>
         </div>
       </div>
     </div>
@@ -157,16 +161,17 @@ const bts = [
   <section class="sep" style="position: relative; background: #101820; color: #EEEDE7; overflow: hidden">
     <img loading="lazy" src="/img/home/topo_noche.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; pointer-events: none">
     <div class="wrap" style="position: relative; padding-top: 104px; padding-bottom: 104px">
-      <div class="mono" style="color: #A3C7D2">{T('Lo que falta', 'What is missing')}</div>
-      {en ? <p class="big" style="margin: 18px 0 0; font-size: clamp(40px, 6vw, 96px); line-height: 0.9">A desert<span style="display: block; padding-left: 12%; color: #FE8D48">with almost no water.</span><span style="display: block; padding-left: 4%">A mountain</span><span style="display: block; padding-left: 16%; color: #FE8D48">with almost no air.</span><span style="display: block; padding-left: 8%">A body</span><span style="display: block; padding-left: 20%; color: #FE8D48">with no stomach.</span></p> : <p class="big" style="margin: 18px 0 0; font-size: clamp(40px, 6vw, 96px); line-height: 0.9">Un desierto<span style="display: block; padding-left: 12%; color: #FE8D48">casi sin agua.</span><span style="display: block; padding-left: 4%">Una montaña</span><span style="display: block; padding-left: 16%; color: #FE8D48">casi sin aire.</span><span style="display: block; padding-left: 8%">Un cuerpo</span><span style="display: block; padding-left: 20%; color: #FE8D48">sin estómago.</span></p>}
+      <div class="mono" style="color: #A3C7D2">{T('Un hueco en el centro', 'A hollow at the centre')}</div>
+      {en ? <p class="big" style="margin: 18px 0 0; font-size: clamp(40px, 6.4vw, 104px); line-height: 0.9">A volcano<span style="display: block; padding-left: 8%">is a mountain</span><span style="display: block; padding-left: 16%">with a hollow</span><span style="display: block; padding-left: 16%">at its centre.</span><span style="display: block; padding-left: 34%; color: #FE8D48">So is Joan.</span></p> : <p class="big" style="margin: 18px 0 0; font-size: clamp(40px, 6.4vw, 104px); line-height: 0.9">Un volcán<span style="display: block; padding-left: 8%">es una montaña</span><span style="display: block; padding-left: 16%">con un hueco</span><span style="display: block; padding-left: 16%">en el centro.</span><span style="display: block; padding-left: 34%; color: #FE8D48">Joan también.</span></p>}
       <div class="g12" style="margin-top: 88px; row-gap: 48px">
-        <p class="txt" style="grid-column: 1 / span 4">{T('Atacama es el desierto no polar más árido del planeta. Pero bajo su suelo esperan semillas durante años. Cuando por fin llueve, el desierto florece: más de doscientas especies de flores sobre la arena.', 'The Atacama is the driest non-polar desert on the planet. Yet seeds wait beneath its ground for years. When rain finally comes, the desert flowers: more than two hundred species blooming on the sand.')}</p>
-        <p class="txt" style="grid-column: 5 / span 4; margin-top: 80px">{T('A 6.893 metros cada respiración trae menos de la mitad del oxígeno que junto al mar. Allí arriba el cuerpo tiene que aprender a vivir con menos.', 'At 6,893 metres every breath brings less than half the oxygen it does by the sea. Up there the body has to learn to live with less.')}</p>
-        <p class="txt" style="grid-column: 9 / span 4; margin-top: 160px">{T('Joan lleva años haciéndolo. Le quitaron órganos que casi todos damos por sentados, y su cuerpo aprendió a seguir con lo que quedó. Esta no es una película sobre lo que le falta, sino sobre todo lo que todavía puede hacer.', 'Joan has been doing it for years. He lost organs that most of us take for granted, and his body learned to carry on with what was left. This is not a film about what he is missing, but about everything he can still do.')}</p>
+        <p class="txt" style="grid-column: 1 / span 4">{T('El cráter es el lugar por donde el volcán respiró fuego. No le quita nada a la montaña: es lo que la levantó.', 'The crater is where the volcano breathed fire. It takes nothing away from the mountain: it is what raised it.')}</p>
+        <p class="txt" style="grid-column: 5 / span 4; margin-top: 80px">{T('Joan tiene un hueco en el centro del cuerpo, donde estaba su estómago. Y de ese vacío le sale la fuerza que le empuja hacia arriba.', 'Joan has a hollow at the centre of his body, where his stomach used to be. And from that emptiness comes the strength that pushes him upwards.')}</p>
+        <p class="txt" style="grid-column: 9 / span 4; margin-top: 160px">{T('La cima del Ojos del Salado está en el borde de su cráter. Para llegar arriba, Joan tendrá que asomarse a un hueco como el suyo.', 'The summit of Ojos del Salado sits on the rim of its crater. To reach the top, Joan will have to look down into a hollow like his own.')}</p>
       </div>
-      <div class="g12" style="margin-top: 96px; row-gap: 24px; align-items: end">
-        <p class="big" style="grid-column: 1 / span 7; margin: 0; font-size: clamp(28px, 3.4vw, 52px); line-height: 0.96">{T('En los tres sitios, la vida encuentra la manera.', 'In all three places, life finds a way.')}</p>
-        <p class="txt" style="grid-column: 9 / span 4" set:html={T('En los Andes, un ojo de agua es un manantial: el lugar donde nace un río. El volcán al que sube Joan lleva ese nombre. Del mar a los ojos de agua: un viaje hacia donde empieza todo.', 'In the Andes, an <em>ojo de agua</em> is a spring: the place where a river is born. The volcano Joan is climbing carries that name. From the sea to the springs: a journey to where everything begins.')} />
+      <div class="g12" style="margin-top: 112px; row-gap: 24px; align-items: start; border-top: 1px solid rgba(238,237,231,.35); padding-top: 32px">
+        <p class="big" style="grid-column: 1 / span 5; margin: 0; font-size: clamp(24px, 2.6vw, 40px); line-height: 1; color: #A3C7D2">{en ? <Fragment>A desert with almost no water.<br>A mountain with almost no air.<br>A body with no stomach.</Fragment> : <Fragment>Un desierto casi sin agua.<br>Una montaña casi sin aire.<br>Un cuerpo sin estómago.</Fragment>}</p>
+        <p class="txt" style="grid-column: 7 / span 3; margin: 0">{T('Atacama es el desierto no polar más árido del planeta, pero bajo su suelo esperan semillas durante años. Cuando por fin llueve, florece.', 'The Atacama is the driest non-polar desert on the planet, yet seeds wait beneath its ground for years. When rain finally comes, it flowers.')}</p>
+        <p class="txt" style="grid-column: 10 / span 3; margin: 0">{T('A 6.893 metros cada respiración trae menos de la mitad del oxígeno que junto al mar. En los tres sitios, la vida encuentra la manera.', 'At 6,893 metres every breath brings less than half the oxygen it does by the sea. In all three places, life finds a way.')}</p>
       </div>
     </div>
   </section>
@@ -288,21 +293,6 @@ const bts = [
     </div>
   </section>
 
-  <!-- ÅLBØR · noche -->
-  <section style="position: relative; background: #101820; color: #EEEDE7">
-    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
-      <div class="mono" style="color: #A3C7D2">{T('De dónde venimos', 'Where we come from')}</div>
-      <div class="g12" style="margin-top: 14px; row-gap: 32px; align-items: end">
-        <div class="big" style="grid-column: 1 / span 6; font-size: clamp(56px, 8vw, 128px); line-height: 0.84; color: #FE8D48">ÅLBØR<span class="cap" style="color: #A3C7D2">{en ? <Fragment>Lofoten · 2026<br>5'47''</Fragment> : <Fragment>Lofoten · 2026<br>5'47''</Fragment>}</span></div>
-        <p class="txt" style="grid-column: 8 / span 5">{T('Cinco días con Joan por encima del círculo polar, en bici y corriendo, en la hora azul, cuando el día y la noche se confunden. Un corto documental para Fujifilm, rodado íntegramente con la cámara de cine ETERNA 55, con estreno mundial en Fujikina, en Madrid.', 'Five days with Joan above the Arctic Circle, cycling and running, at blue hour, when day and night blur into one. A documentary short for Fujifilm, shot entirely on the ETERNA 55 cinema camera, with its world premiere at Fujikina, in Madrid.')}</p>
-      </div>
-      <div style="margin-top: 56px">
-        <Video id="1238365478" img="/img/proyectos/albor.webp" alt={T('Joan Dual frente al fiordo con las montañas reflejadas, Lofoten', 'Joan Dual facing the fjord with the mountains reflected, Lofoten')} label={T('Ver ÅLBØR', 'Watch ÅLBØR')} />
-      </div>
-      <p class="mono" style="margin: 18px 0 0; color: #A3C7D2; line-height: 1.6">{T('Dirección Álvaro Sanz · Guion Álvaro Sanz y Joan Dual · Cámaras Laia Gil y Andrea Font · Montaje Fran Tudela · Color Joan Roig · Sonido Matíes Palau · Voz Alba da Virgi', 'Directed by Álvaro Sanz · Written by Álvaro Sanz and Joan Dual · Camera Laia Gil and Andrea Font · Editing Fran Tudela · Colour Joan Roig · Sound Matíes Palau · Voice Alba da Virgi')}</p>
-    </div>
-  </section>
-
   <!-- AH YA, ATACAMA · nieve -->
   <section style="position: relative">
     <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
@@ -335,6 +325,21 @@ const bts = [
     </div>
   </section>
 
+  <!-- ÅLBØR · pieza corta -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-bottom: 104px">
+      <div class="g12" style="row-gap: 24px; align-items: center; border-top: 1px solid currentColor; padding-top: 48px">
+        <div style="grid-column: 1 / span 7"><Video id="1238365478" img="/img/proyectos/albor.webp" alt={T('Joan Dual frente al fiordo con las montañas reflejadas, Lofoten', 'Joan Dual facing the fjord with the mountains reflected, Lofoten')} label={T('Ver ÅLBØR', 'Watch ÅLBØR')} /></div>
+        <div style="grid-column: 9 / span 4">
+          <div class="mono">{T('Una pieza corta con Joan', 'A short piece with Joan')}</div>
+          <div class="big" style="margin-top: 12px; font-size: clamp(30px, 3vw, 46px); line-height: 0.9">ÅLBØR</div>
+          <p class="txt" style="margin-top: 16px">{T('Un corto que rodamos con Joan en las islas Lofoten para Fujifilm.', 'A short film we shot with Joan in the Lofoten Islands for Fujifilm.')}</p>
+          <span class="mono" style="display: block; margin-top: 8px">Lofoten · 2026 · 5'47''</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- TRATAMIENTO · noche -->
   <section style="position: relative; background: #101820; color: #EEEDE7">
     <img loading="lazy" src="/img/home/topo_hielo.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.12; pointer-events: none">
@@ -342,9 +347,9 @@ const bts = [
       <div class="mono" style="display: flex; justify-content: space-between; border-bottom: 2px solid #EEEDE7; padding-bottom: 12px; margin-bottom: 72px">{en ? <Fragment><span>Visual approach</span><span>Camera · light · time</span></Fragment> : <Fragment><span>Tratamiento audiovisual</span><span>Cámara · luz · tiempo</span></Fragment>}</div>
       {en ? <p class="big" style="margin: 0; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.92; color: #FE8D48">We do not explain<span style="display: block; padding-left: 12%">the illness.</span><span style="display: block; padding-left: 30%; color: #EEEDE7">We show</span><span style="display: block; padding-left: 30%; color: #EEEDE7">what he does.</span></p> : <p class="big" style="margin: 0; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.92; color: #FE8D48">No explicamos<span style="display: block; padding-left: 12%">la enfermedad.</span><span style="display: block; padding-left: 30%; color: #EEEDE7">Enseñamos</span><span style="display: block; padding-left: 30%; color: #EEEDE7">lo que hace.</span></p>}
       <div class="g12" style="margin-top: 88px; row-gap: 48px">
-        <p class="txt" style="grid-column: 1 / span 4">{T('Calidad de cine y mirada cinematográfica, como en ÅLBØR. Cada plano está pensado, aunque se ruede a cinco mil metros y con viento.', 'Cinema quality and a cinematic eye, as in ÅLBØR. Every shot is thought through, even at five thousand metres in the wind.')}</p>
+        <p class="txt" style="grid-column: 1 / span 4">{T('Calidad de cine y mirada cinematográfica. Cada plano está pensado, aunque se ruede a cinco mil metros y con viento.', 'Cinema quality and a cinematic eye. Every shot is thought through, even at five thousand metres in the wind.')}</p>
         <p class="txt" style="grid-column: 5 / span 4; margin-top: 80px">{T('El desierto es coprotagonista: la luz dura del mediodía, la hora azul sobre los salares y algunos de los cielos nocturnos más limpios del planeta.', 'The desert shares the lead: the hard midday light, blue hour over the salt flats and some of the clearest night skies on the planet.')}</p>
-        <p class="txt" style="grid-column: 9 / span 4; margin-top: 160px">{T('Pegados a Joan, respetando sus silencios. Una voz íntima, como en ÅLBØR, y las palabras justas. Que el paisaje y su cuerpo cuenten el resto.', 'Close to Joan, respecting his silences. An intimate voice, as in ÅLBØR, and only the words that matter. Let the landscape and his body tell the rest.')}</p>
+        <p class="txt" style="grid-column: 9 / span 4; margin-top: 160px">{T('Pegados a Joan, respetando sus silencios. Una voz íntima y las palabras justas. Que el paisaje y su cuerpo cuenten el resto.', 'Close to Joan, respecting his silences. An intimate voice and only the words that matter. Let the landscape and his body tell the rest.')}</p>
       </div>
       <div class="eq-fotos">
         {bts.map((fila) => (
@@ -355,7 +360,7 @@ const bts = [
           </div>
         ))}
       </div>
-      <p class="mono" style="margin: 14px 0 0; color: #A3C7D2">{T('Rodaje de ÅLBØR · Lofoten, 2026', 'Filming ÅLBØR · Lofoten, 2026')}</p>
+      <p class="mono" style="margin: 14px 0 0; color: #A3C7D2">{T('Rodando con Joan · Lofoten, 2026', 'Filming with Joan · Lofoten, 2026')}</p>
     </div>
   </section>
 
@@ -388,7 +393,7 @@ const bts = [
       </div>
       <div class="g12" style="margin-top: 72px; row-gap: 32px; font-size: 16px; line-height: 1.5">
         <p class="txt" style="grid-column: 1 / span 5" set:html={T('<span class="mono" style="display: block; margin-bottom: 8px">Álvaro Sanz · Dirección</span>Veinticinco años rodando la relación del ser humano con la naturaleza: la Antártida, Alaska, el Himalaya, Atacama. Ha dirigido <em>ÅLBØR</em>, <em>Horizonte Norte</em> y <em>La cumbre es el camino</em>, Mejor película en el BCN Sports Film Festival.', '<span class="mono" style="display: block; margin-bottom: 8px">Álvaro Sanz · Director</span>Twenty-five years filming the relationship between people and nature: Antarctica, Alaska, the Himalayas, the Atacama. He has directed <em>ÅLBØR</em>, <em>Horizonte Norte</em> and <em>La cumbre es el camino</em>, Best Film at the BCN Sports Film Festival.')} />
-        <p class="txt" style="grid-column: 7 / span 5; margin-top: 0" set:html={T('<span class="mono" style="display: block; margin-bottom: 8px">Joan Dual · Protagonista</span>Atleta de ultradistancia en bici y a pie. Vive sin estómago, sin colon y sin recto, y sigue en movimiento. Coguionista de <em>ÅLBØR</em>.', '<span class="mono" style="display: block; margin-bottom: 8px">Joan Dual · Protagonist</span>Ultra-distance athlete on the bike and on foot. He lives without a stomach, colon or rectum, and keeps on moving. Co-writer of <em>ÅLBØR</em>.')} />
+        <p class="txt" style="grid-column: 7 / span 5; margin-top: 0" set:html={T('<span class="mono" style="display: block; margin-bottom: 8px">Joan Dual · Protagonista</span>Atleta de ultradistancia en bici y a pie. Vive sin estómago, sin colon y sin recto, y sigue en movimiento.', '<span class="mono" style="display: block; margin-bottom: 8px">Joan Dual · Protagonist</span>Ultra-distance athlete on the bike and on foot. He lives without a stomach, colon or rectum, and keeps on moving.')} />
       </div>
     </div>
   </section>
@@ -434,5 +439,6 @@ const bts = [
     .eq-fila { display: contents; }
     .eq-fila img { aspect-ratio: 4 / 5 !important; width: 100%; }
     .etapa > * { grid-column: 1 / -1 !important; }
+    .director > * { grid-column: 1 / -1 !important; }
   }
 </style>
