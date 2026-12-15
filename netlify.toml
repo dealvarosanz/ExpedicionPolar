@@ -15,3 +15,24 @@
   for = "/en/projects/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# El índice de proyectos vive en una dirección secreta. Quien escriba /projects va a la portada.
+[[redirects]]
+  from = "/projects"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/en/projects"
+  to = "/en/"
+  status = 302
+
+[[headers]]
+  for = "/indice-2o4eoexeoj/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/en/indice-2o4eoexeoj/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
