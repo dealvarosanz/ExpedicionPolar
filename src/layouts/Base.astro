@@ -6,7 +6,7 @@ interface Props {
   description: string;
   privada?: boolean;
   og?: string;
-  lang?: 'es' | 'en';
+  lang?: 'es' | 'en' | 'ca';
   es?: string;
   en?: string;
 }
@@ -25,7 +25,7 @@ const sitio = 'https://expedicionpolar.com';
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:image" content={sitio + og}>
-  <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'}>
+  <meta property="og:locale" content={lang === 'en' ? 'en_GB' : lang === 'ca' ? 'ca_ES' : 'es_ES'}>
   {es && <link rel="alternate" hreflang="es" href={sitio + es}>}
   {en && <link rel="alternate" hreflang="en" href={sitio + en}>}
   {es && <link rel="alternate" hreflang="x-default" href={sitio + es}>}

@@ -1,0 +1,402 @@
+---
+// Proposta de número especial per al Descobrir. Pàgina només en català.
+import Base from '../../layouts/Base.astro';
+
+const I = '/img/catalunya-de-nit/';
+
+// Les hores del número: del capvespre a l'albada. Cada bloc canvia de lloc però el rellotge avança.
+const hores = [
+  {
+    h: '20:00', t: 'Capvespre', fons: 'naranja', img: 'capvespre', w: 1920, h_: 1280, pos: '50% 55%',
+    alt: 'El sol es pon darrere una carena del Cadí, amb les muntanyes a contrallum',
+    peu: 'Capvespre al Cadí-Moixeró · Joan Diví, Tresors dels Pirineus, 2026',
+    histories: [
+      { t: 'Els ratpenats, amb Xavier Puig-Montserrat', d: 'A la boca d’una cova, amb l’investigador del Museu de Ciències Naturals de Granollers, veurem sortir la colònia contra l’últim blau del cel i escoltarem amb detectors d’ultrasons com cacen. A Catalunya n’hi ha 30 espècies documentades.', q: 'Abril-octubre' },
+      { t: 'Lluna plena al delta de l’Ebre', d: 'Una caminada popular i nocturna per Amposta, quan els arrossars inundats fan de mirall de la lluna i el Delta s’omple del cant de les granotes.', q: 'Maig, nit de lluna plena' },
+    ],
+  },
+  {
+    h: '22:00', t: 'La nit viva', fons: 'noche', img: 'nitviva', w: 1920, h_: 1280, pos: '50% 60%',
+    alt: 'Una cuca de llum encesa entre l’herba, a ran de terra',
+    peu: 'Cuca de llum · imatge provisional',
+    histories: [
+      { t: 'Cuques de llum i ratpenats', d: 'Boscos humits plens de punts de llum a les nits càlides d’inici d’estiu, amb els ratpenats caçant per sobre.', q: 'Finals de maig - principis de juliol' },
+      { t: 'El duc', d: 'La rapinyaire nocturna més gran d’Europa. Sortirem amb un ornitòleg que en conegui un territori per escoltar-ne el cant i intentar veure’l.', q: 'Novembre-febrer' },
+      { t: 'Busseig nocturn', d: 'Amb llanternes, a la costa de l’Estartit o de Begur, fora de la reserva de les Medes. De nit surten pops, morenes i llagostes, i algunes nits l’aigua brilla amb la bioluminescència.', q: 'Juny-octubre' },
+    ],
+  },
+  {
+    h: '23:00', t: 'Nit de foc', fons: 'noche', img: 'foc', w: 1920, h_: 1280, pos: '50% 50%',
+    alt: 'Fallaires d’Isil amb les falles enceses enmig de la gent, a la nit',
+    peu: 'Falles d’Isil · imatge provisional',
+    histories: [
+      { t: 'Les falles del Pirineu', d: 'Els fallaires baixen corrent de la muntanya amb torxes enceses i dibuixen rius de foc. Patrimoni Cultural Immaterial de la Humanitat per la UNESCO des del 2015.', q: 'Isil, 23 de juny · Alta Ribagorça, juny i juliol' },
+      { t: 'La Flama del Canigó', d: 'Neix el 1955 a la Catalunya Nord. Cada any es reaviva al cim del Canigó i baixa per encendre les fogueres de Sant Joan arreu del país.', q: '22 i 23 de juny' },
+      { t: 'La Dansa de la Mort de Verges', d: 'Esquelets que ballen pels carrers a la llum de les teies, la nit de Dijous Sant. Una de les poques danses de la mort que es conserven a Europa.', q: '25 de març del 2027' },
+    ],
+  },
+  {
+    h: '00:00', t: 'Mitjanit', fons: 'noche', img: 'mitjanit', w: 1920, h_: 1280, pos: '50% 60%',
+    alt: 'La Via Làctia fa un arc sobre una carena fosca',
+    peu: 'Via Làctia · imatge provisional',
+    histories: [
+      { t: 'El cel del Montsec', d: 'Reserva i Destinació Turística Starlight, un dels cels més foscos de Catalunya, amb el Centre d’Observació de l’Univers d’Àger. Fotografia nocturna de paisatge i observació amb astrònoms.', q: 'Tot l’any, en lluna nova · Perseides, 12 i 13 d’agost' },
+      { t: 'Les dones d’aigua', d: 'Diuen les llegendes que la nit de Sant Joan surten de fonts i gorgs a pentinar-se amb pintes d’or. L’excusa perfecta per fotografiar gorgs i salts d’aigua de nit, amb llargues exposicions.', q: 'Nit de Sant Joan' },
+    ],
+  },
+  {
+    h: '04:00', t: 'Matinada', fons: 'grafit', img: 'matinada', w: 1920, h_: 1280, pos: '50% 60%',
+    alt: 'Una tortuga babaua femella a la sorra de la platja, de nit',
+    peu: 'Tortuga babaua · imatge provisional',
+    histories: [
+      { t: 'Els vigilants de la tortuga babaua', d: 'Voluntaris que dormen a la platja al costat d’un niu, per torns, esperant la nit en què les cries corrin cap al mar. Una platja de l’Empordà que mantindrem en l’anonimat per protegir el niu.', q: 'Agost-octubre' },
+      { t: 'El forn de llenya', d: 'Un forner de poble que encara cou el pa amb llenya. Encendre el foc, pastar i coure mentre el poble dorm, fins que surt la primera fornada.', q: 'Tot l’any' },
+    ],
+  },
+  {
+    h: '07:00', t: 'Albada', fons: 'hielo', img: 'albada', w: 1920, h_: 1280, pos: '50% 45%',
+    alt: 'El sol surt per sobre de les muntanyes i d’un estany de l’Alt Pirineu',
+    peu: 'Albada a l’Alt Pirineu · Alba Estela, Tresors dels Pirineus, 2026',
+    histories: [
+      { t: 'La primera llum', d: 'Tancarem el número com l’hem obert, amb el cel canviant de color: l’albada des del cap de Creus, el punt més oriental de la península, o des d’un cim del Pirineu. La nit s’acaba i el país es desperta. Els ratpenats tornen a la cova, el forner obre la porta i les tortugues ja són al mar.', q: '' },
+    ],
+  },
+];
+
+const mosaic = [
+  [{ f: 'm_ratpenats', alt: 'Núvol de ratpenats sortint d’una cova al vespre' }, { f: 'm_cuca', alt: 'Cuca de llum femella encesa sobre l’herba' }, { f: 'm_duc', alt: 'Retrat d’un duc' }, { f: 'm_pop', alt: 'Un pop sobre el fons de sorra, il·luminat per una llanterna' }],
+  [{ f: 'm_santjoan', alt: 'La foguera de la nit de Sant Joan a Isil' }, { f: 'm_tortuga', alt: 'Una tortuga marina fent el niu a la sorra, de nit' }, { f: 'm_forn', alt: 'El foc encès dins d’un forn de pa de llenya' }, { f: 'm_cel', alt: 'Cel estrellat sobre una carena' }],
+];
+
+const calendari = [
+  ['Març', 'Dansa de la Mort de Verges (Dijous Sant)'],
+  ['Abril-octubre', 'Ratpenats'],
+  ['Maig', 'Lluna plena al delta de l’Ebre'],
+  ['Juny', 'Cuques de llum, Flama del Canigó, falles d’Isil i dones d’aigua'],
+  ['Juny-juliol', 'Falles de l’Alta Ribagorça'],
+  ['Juny-octubre', 'Busseig nocturn'],
+  ['Agost', 'Perseides al Montsec'],
+  ['Agost-octubre', 'Tortuga babaua'],
+  ['Novembre-febrer', 'Cant del duc'],
+  ['Tot l’any', 'Cel del Montsec i forn de llenya'],
+];
+
+const protagonistes = [
+  ['Xavier Puig-Montserrat', 'Investigador de ratpenats del Museu de Ciències Naturals de Granollers'],
+  ['Els voluntaris de la tortuga babaua', 'Seguiment dels nius a les platges de l’Empordà'],
+  ['Astrònoms del Montsec', 'Centre d’Observació de l’Univers, Àger'],
+  ['Un ornitòleg', 'Especialista en el duc'],
+  ['Els fallaires', 'Isil i els pobles de l’Alta Ribagorça'],
+  ['Un forner', 'Que encara treballa amb llenya'],
+  ['Un centre de busseig', 'De la costa de l’Estartit o de Begur'],
+];
+
+const expedicions = [
+  ['2021', 'Transpirinenca', 'Núm. 280', 'Sis persones creuant a peu el Pirineu català pel GR 11, del cap de Creus a l’Alta Ribagorça.'],
+  ['2022', 'Ruta Descobrir D25', 'Núm. 290', 'Del Prepirineu al delta de l’Ebre a peu, amb bici i amb caiac, per celebrar els 25 anys de la revista.'],
+  ['2023', 'Terra de Mar', 'Núm. 299', 'El litoral, del Delta a l’Empordà, amb vaixell, caiac, bici i a peu.'],
+  ['2024', 'Aventura a les Balears', 'Núm. 312', 'Menorca, Mallorca, Eivissa i Formentera encadenades amb vaixell.'],
+  ['2026', 'Tresors dels Pirineus', 'Especial de tardor', 'Quatre espais naturals protegits, cadascun amb el seu guia intèrpret.'],
+];
+
+const tresors = [
+  [{ f: 't_cavall', w: 4, alt: 'Un cavall a la pastura del Cadí, amb la serra al fons' }, { f: 't_guia', w: 4, alt: 'Retrat somrient d’un guia amb gorra, a l’Alt Pirineu' }, { f: 't_cervol', w: 4, alt: 'Un cérvol a la carena, sobre la boira de la vall' }],
+  [{ f: 't_aiguestortes', w: 4, alt: 'Una caminant entre pins i cims a Aigüestortes' }, { f: 't_liquens', w: 3, alt: 'Líquens penjant de les branques d’un avet' }, { f: 't_guia2', w: 3, alt: 'Retrat d’una guia davant d’un talús de terra volcànica, a la Garrotxa' }, { f: 't_cims', w: 4, alt: 'Cims de l’Alt Pirineu enrogits per la primera llum' }],
+];
+
+const credits = [
+  ['Portada', 'Milky way nebula · AstroAnthony · CC BY 4.0'],
+  ['22:00', 'Common glow-worm · Forza · CC BY-SA 4.0'],
+  ['23:00', 'Falles Isil · Mikipons · CC BY-SA 4.0'],
+  ['00:00', 'Milky Way from Covelo · Harpagornis · CC BY-SA 4.0'],
+  ['04:00', 'Female Loggerhead Sea Turtle · National Park Service · domini públic'],
+  ['Mosaic', 'Bracken Cave Bats dark · Daniel Spiess · CC BY-SA 2.0; Female common glow-worm on grass · Pchelovek1205 · CC BY-SA 4.0; Bubo bubo portrait · indygnome · CC BY 2.0; Octopus (Night Dive) · Mudasir Zainuddin · CC BY-SA 4.0; La Nit de Sant Joan a Isil · Roc Garcia-Elias Cos · CC BY-SA 3.0; Green Sea Turtle Nesting · U.S. Fish and Wildlife Service · domini públic; Bread oven bricks start to whiten · Vinny Burgoo · CC BY-SA 3.0; Milky Way from Covelo · Harpagornis · CC BY-SA 4.0'],
+];
+---
+<Base lang="ca" title="Catalunya de nit — Expedición Polar" description="Proposta de número especial per al Descobrir: un mosaic d’històries del capvespre a l’albada. Text i fotografia d’Álvaro Sanz. Una producció d’Expedición Polar." privada={true} og="/img/catalunya-de-nit/hero.webp">
+<main>
+
+  <!-- PORTADA · noche -->
+  <section class="noche" style="position: relative">
+    <div class="wrap" style="padding-top: 28px; padding-bottom: 56px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 56px">
+        <a href="/" aria-label="Expedición Polar"><img src="/img/logo/horizontal_clar.webp" alt="Expedición Polar" style="height: 28px; width: auto"></a>
+        <span class="mono" style="text-align: right">Proposta per al Descobrir<br>Català</span>
+      </div>
+
+      <h1 class="big" style="margin: 0; font-size: clamp(64px, 13vw, 200px); line-height: 0.84">
+        <span style="display: block">Catalunya<span class="cap" style="color: #A3C7D2">Un número especial<br>del Descobrir</span></span>
+        <span style="display: block; padding-left: 18%; color: #FE8D48">de nit</span>
+      </h1>
+
+      <div class="g12" style="margin-top: 48px; align-items: end">
+        <p style="margin: 0; grid-column: 1 / span 6; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; font-weight: 500">El país quan es pon el sol. Un mosaic d’històries que va del capvespre a l’albada.<span class="mono" style="display: block; margin-top: 12px; color: #A3C7D2">Text i fotografia d’Álvaro Sanz</span></p>
+        <div class="mono ficha" style="grid-column: 8 / span 5; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px">
+          <span>Format</span><span>Número especial · revista Descobrir</span>
+          <span>Estat</span><span>Proposta</span>
+          <span>Estructura</span><span>Capítols independents, del capvespre a l’albada</span>
+          <span>Territori</span><span>Catalunya, del Pirineu al Delta</span>
+          <span>Mitjans</span><span>Revista, xarxes i microsite</span>
+          <span>Producció</span><span>Expedición Polar</span>
+        </div>
+      </div>
+    </div>
+    <img src={I + 'hero.webp'} alt="La Via Làctia amb els seus núvols de pols i d’estrelles" width="1920" height="1280" style="display: block; width: 100%; height: clamp(420px, 56vw, 820px); object-fit: cover; object-position: 50% 50%">
+    <div class="wrap"><p class="mono" style="margin: 0; padding: 10px 0 18px; text-transform: none; letter-spacing: .02em; font-size: 11px; color: #A3C7D2">Imatge provisional. Les fotografies definitives es faran durant el projecte.</p></div>
+  </section>
+
+  <!-- LA IDEA · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 96px; padding-bottom: 104px">
+      <p class="big" style="margin: 0; font-size: clamp(34px, 4.6vw, 70px); line-height: 0.92">Un número<span class="cap">La idea</span><span style="display: block; padding-left: 18%">que el Descobrir</span><span style="display: block; padding-left: 18%; color: #FE8D48">no ha fet mai</span></p>
+
+      <div class="g12" style="margin-top: 64px; row-gap: 32px">
+        <p class="txt lead" style="grid-column: 7 / span 5">El número s’obrirà amb un capvespre i, pàgina a pàgina, les hores aniran passant encara que canviem de lloc. Com més avancem, més fosca serà la nit, fins a tancar amb l’albada.</p>
+        <p class="txt" style="grid-column: 7 / span 5; margin-top: 0">Un mosaic d’històries que alterna natura, fauna, el món submarí, llegendes, patrimoni de foc i persones que vetllen mentre tothom dorm. Aquesta vegada no és una expedició seguida, sinó capítols independents amb un mateix fil: el rellotge.</p>
+      </div>
+
+      <div class="g12" style="margin-top: 96px; row-gap: 32px; align-items: start; border-top: 1px solid currentColor; padding-top: 40px">
+        <div class="big" style="grid-column: 1 / span 5; font-size: clamp(34px, 4vw, 60px); line-height: 0.9">Per què<br>la nit</div>
+        <div style="grid-column: 7 / span 6">
+          <p class="txt lead">Cada dia, quan es fa fosc, comença un altre país. Surten els ratpenats, canta el duc, les cuques de llum encenen el bosc, les tortugues neixen a la sorra i els pobles del Pirineu baixen el foc de la muntanya.</p>
+          <p class="txt">És una Catalunya que gairebé ningú no mira i que volem mostrar des del respecte: sense llums que molestin la fauna, de la mà d’experts i entitats, i posant en valor els cels foscos, la biodiversitat nocturna i el patrimoni immaterial que viu a la nit.</p>
+          <p class="txt">Com sempre, ho explicarem en primera persona, amb fotografies i cròniques que facin venir ganes de sortir a descobrir-la.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOSAIC -->
+  <section style="position: relative; background: #101820">
+    <div class="mos">
+      {mosaic.map((fila) => (
+        <div class="mos-fila">
+          {fila.map((m) => <img src={`${I}${m.f}.webp`} alt={m.alt} loading="lazy">)}
+        </div>
+      ))}
+    </div>
+    <div class="wrap"><p class="mono" style="margin: 0; padding: 10px 0 18px; color: #A3C7D2">Imatges provisionals</p></div>
+  </section>
+
+  <!-- LES HORES -->
+  {hores.map((b) => (
+    <section class={`hora ${b.fons}`} style="position: relative">
+      <div class="wrap" style="padding-top: 96px; padding-bottom: 40px">
+        <div class="big hora-tit" style="font-size: clamp(64px, 11vw, 176px); line-height: 0.84">
+          <span style="display: block">{b.h}</span>
+          <span style="display: block; padding-left: 14%" class="hora-nom">{b.t}</span>
+        </div>
+      </div>
+      <figure style="margin: 0">
+        <img src={`${I}${b.img}.webp`} alt={b.alt} width={b.w} height={b.h_} loading="lazy" style={`display: block; width: 100%; height: clamp(360px, 50vw, 760px); object-fit: cover; object-position: ${b.pos}`}>
+        <div class="wrap"><figcaption class="mono" style="margin: 0; padding-top: 10px; text-transform: none; letter-spacing: .02em; font-size: 11px">{b.peu}</figcaption></div>
+      </figure>
+      <div class="wrap" style="padding-top: 64px; padding-bottom: 104px">
+        <div class="g12 histories" style="row-gap: 48px; align-items: start">
+          {b.histories.map((s, i) => (
+            <div style={`grid-column: ${b.histories.length === 1 ? '3 / span 8' : b.histories.length === 2 ? (i ? '7 / span 5' : '1 / span 5') : (i === 0 ? '1 / span 4' : i === 1 ? '5 / span 4' : '9 / span 4')}; ${i ? `margin-top: ${i * 56}px` : ''}`}>
+              <span class="mono hist-t" style="display: block; border-top: 2px solid currentColor; padding-top: 12px; margin-bottom: 14px; font-weight: 700">{s.t}</span>
+              <p class="txt" style={b.histories.length === 1 ? 'font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4' : ''}>{s.d}</p>
+              {s.q && <span class="mono quan" style="display: block; margin-top: 14px">{s.q}</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- CALENDARI · hielo -->
+  <section style="position: relative; background: #A3C7D2">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="g12" style="row-gap: 32px; align-items: end">
+        <div class="big" style="grid-column: 1 / span 7; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">Calendari<br>de la nit<span class="cap">Quan passa<br>cada història</span></div>
+        <p class="txt" style="grid-column: 8 / span 5">Bona part de les històries tenen data, i moltes es concentren al voltant de Sant Joan, la nit més curta de l’any.</p>
+      </div>
+      <div style="margin-top: 56px">
+        {calendari.map((c) => (
+          <div class="g12 fila" style="padding: 18px 0; border-top: 1px solid currentColor; row-gap: 6px; align-items: baseline">
+            <div class="mono" style="grid-column: 1 / span 3">{c[0]}</div>
+            <p class="txt" style="grid-column: 4 / span 9; margin: 0; font-size: clamp(17px, 1.3vw, 19px)">{c[1]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTAGONISTES · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="g12" style="row-gap: 40px; align-items: start">
+        <div style="grid-column: 1 / span 5">
+          <div class="big" style="font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">Un protago&shy;nisme compartit</div>
+          <p class="txt" style="margin-top: 32px">Com a Tresors dels Pirineus, cada capítol tindrà una veu local: qui coneix la nit perquè la viu, la vigila o la investiga.</p>
+          <p class="txt">Álvaro Sanz coordinarà cada sortida, farà les fotografies i escriurà les cròniques en primera persona.</p>
+        </div>
+        <div style="grid-column: 7 / span 6">
+          {protagonistes.map((p) => (
+            <div style="padding: 16px 0; border-top: 1px solid currentColor">
+              <div style="font-weight: 600">{p[0]}</div>
+              <div class="mono" style="margin-top: 6px">{p[1]}</div>
+            </div>
+          ))}
+          <p class="mono" style="margin: 16px 0 0; text-transform: none; letter-spacing: .02em; font-size: 11px">Pendents de confirmar, excepte Xavier Puig-Montserrat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTECEDENTS · noche -->
+  <section class="sep" style="position: relative; background: #101820; color: #EEEDE7; overflow: hidden">
+    <img loading="lazy" src="/img/home/topo_noche.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; pointer-events: none">
+    <div class="wrap" style="position: relative; padding-top: 104px; padding-bottom: 104px">
+      <div class="big" style="font-size: clamp(48px, 6.4vw, 104px); line-height: 0.86">Antecedents<span class="cap" style="color: #A3C7D2">Cinc expedicions<br>per al Descobrir</span></div>
+      <p class="txt lead" style="margin-top: 48px; max-width: 760px">Des del 2021 hem dirigit cinc projectes per al Descobrir. Cada un ha protagonitzat un dossier especial de la revista, una crònica diària a les xarxes i un microsite amb tota la informació pràctica. Amb el material audiovisual, dues temporades d’una sèrie documental a La 2.</p>
+      <div style="margin-top: 64px">
+        {expedicions.map((e) => (
+          <div class="g12 fila" style="padding: 22px 0; border-top: 1px solid rgba(238,237,231,.45); row-gap: 8px; align-items: baseline">
+            <div class="mono" style="grid-column: 1 / span 2; color: #A3C7D2">{e[0]}</div>
+            <div class="big" style="grid-column: 3 / span 4; font-size: clamp(26px, 2.6vw, 40px); line-height: 0.9">{e[1]}</div>
+            <div class="mono" style="grid-column: 7 / span 2">{e[2]}</div>
+            <p class="txt" style="grid-column: 9 / span 4; margin: 0; font-size: 16px; line-height: 1.5">{e[3]}</p>
+          </div>
+        ))}
+      </div>
+      <div class="g12" style="margin-top: 88px; row-gap: 24px; border-top: 2px solid #EEEDE7; padding-top: 28px">
+        <div class="mono" style="grid-column: 1 / span 4; color: #A3C7D2">A les xarxes, per expedició</div>
+        <div class="xifres" style="grid-column: 5 / span 8">
+          <div><b class="big">400+</b><span class="mono">stories, amb unes 2.500 visualitzacions cadascuna</span></div>
+          <div><b class="big">200.000</b><span class="mono">persones d’audiència acumulada</span></div>
+          <div><b class="big">790.000</b><span class="mono">impressions</span></div>
+          <div><b class="big">22.500</b><span class="mono">visualitzacions dels directes</span></div>
+        </div>
+        <p class="mono" style="grid-column: 5 / span 8; margin: 8px 0 0; text-transform: none; letter-spacing: .02em; font-size: 12px">Premi G! del Patronat de Turisme Costa Brava Girona a la millor publicació del 2021.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRESORS DELS PIRINEUS · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 56px">
+      <div class="g12" style="row-gap: 32px; align-items: end">
+        <div style="grid-column: 1 / span 7">
+          <div class="mono">L’últim projecte · 2026</div>
+          <div class="big" style="margin-top: 14px; font-size: clamp(44px, 5.6vw, 88px); line-height: 0.86">Tresors<br>dels Pirineus</div>
+        </div>
+        <div style="grid-column: 8 / span 5">
+          <p class="txt">El cinquè projecte va canviar de mirada. Si en les expedicions anteriors l’equip s’enduia el protagonisme, aquest cop el focus van ser els guies intèrprets de quatre espais naturals protegits: la Zona Volcànica de la Garrotxa, l’Alt Pirineu, el Cadí-Moixeró i Aigüestortes i Estany de Sant Maurici.</p>
+          <p class="txt">Entre finals d’agost i mitjans de setembre del 2026 vam recórrer els quatre parcs, cadascun amb un guia diferent, per promoure un turisme de muntanya responsable i posar en valor la feina dels qui millor coneixen el territori.</p>
+        </div>
+      </div>
+    </div>
+    <img loading="lazy" src={I + 't_pedraforca.webp'} alt="El Pedraforca il·luminat pel sol baix, entre pins a contrallum" width="1920" height="1280" style="display: block; width: 100%; height: clamp(380px, 50vw, 760px); object-fit: cover; object-position: 50% 50%">
+    <div class="wrap"><p class="mono" style="margin: 10px 0 0; text-transform: none; letter-spacing: .02em; font-size: 11px">El Pedraforca · Joan Diví, Tresors dels Pirineus, 2026</p></div>
+    <div class="wrap" style="padding-top: 56px; padding-bottom: 104px">
+      <div class="tres">
+        {tresors.map((fila) => (
+          <div class="tres-fila">
+            {fila.map((t) => <img src={`${I}${t.f}.webp`} alt={t.alt} loading="lazy" style={`flex: ${t.w} 1 0`}>)}
+          </div>
+        ))}
+      </div>
+      <p class="mono" style="margin: 14px 0 0">Fotografies d’Alba Estela, Joan Diví i Mònica Bedmar · Tresors dels Pirineus, 2026</p>
+    </div>
+  </section>
+
+  <!-- TRANSMÈDIA I XIFRES · naranja -->
+  <section style="position: relative; background: #FE8D48">
+    <div class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+      <div class="big" style="font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">Un projecte<br>transmèdia</div>
+      <div class="g12" style="margin-top: 64px; row-gap: 40px">
+        <div style="grid-column: 1 / span 3"><span class="mono" style="display: block; border-top: 2px solid #101820; padding-top: 12px; margin-bottom: 12px">Revista</span><p class="txt">Número especial del Descobrir dedicat a la nit, amb un dossier central.</p></div>
+        <div style="grid-column: 4 / span 3"><span class="mono" style="display: block; border-top: 2px solid #101820; padding-top: 12px; margin-bottom: 12px">Xarxes socials</span><p class="txt">Crònica de cada sortida nocturna: imatges, vídeos, stories i directes.</p></div>
+        <div style="grid-column: 7 / span 3"><span class="mono" style="display: block; border-top: 2px solid #101820; padding-top: 12px; margin-bottom: 12px">Microsite</span><p class="txt">El calendari de la Catalunya de nit i tota la informació pràctica: on, quan, amb qui i com viure-ho de manera responsable.</p></div>
+        <div style="grid-column: 10 / span 3"><span class="mono" style="display: block; border-top: 2px solid #101820; padding-top: 12px; margin-bottom: 12px">Canals digitals</span><p class="txt">Promoció del projecte a tots els canals del Descobrir.</p></div>
+      </div>
+
+      <div style="margin-top: 104px">
+        <div class="mono rule" style="margin-bottom: 8px"><span>El Descobrir en xifres</span><span>OJD · EGM</span></div>
+        <div class="xifres xifres-d">
+          <div><b class="big">9.000</b><span class="mono">exemplars de venda mitjana al mes, líder en el sector (OJD)</span></div>
+          <div><b class="big">55.000</b><span class="mono">lectors mensuals (EGM)</span></div>
+          <div><b class="big">900.000</b><span class="mono">visualitzacions a Descobrir.cat, amb 350.000 usuaris actius</span></div>
+          <div><b class="big">51.000</b><span class="mono">subscriptors al butlletí setmanal</span></div>
+          <div><b class="big">8.100</b><span class="mono">subscriptors: 6.000 en paper i 2.100 al web</span></div>
+          <div><b class="big">119.200</b><span class="mono">seguidors: 49.200 a Instagram, 44.700 a Facebook i 25.300 a X</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- L'EQUIP · nieve -->
+  <section style="position: relative">
+    <div class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+      <div class="g12" style="row-gap: 40px; align-items: start">
+        <div class="big" style="grid-column: 1 / span 5; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.88">L’equip</div>
+        <div class="ficha2" style="grid-column: 7 / span 6; display: grid; grid-template-columns: auto 1fr; gap: 14px 28px; font-size: 18px; line-height: 1.35">
+          <span class="mono" style="padding-top: 5px">Text i fotografia</span><span>Álvaro Sanz</span>
+          <span class="mono" style="padding-top: 5px">Producció</span><span>Expedición Polar</span>
+          <span class="mono" style="padding-top: 5px">Per a</span><span>Revista Descobrir</span>
+        </div>
+      </div>
+      <div class="g12" style="margin-top: 72px; row-gap: 32px; font-size: 16px; line-height: 1.5">
+        <p class="txt" style="grid-column: 1 / span 6"><span class="mono" style="display: block; margin-bottom: 8px">Álvaro Sanz · Text i fotografia</span>Fotògraf i realitzador de documentals. Fa 25 anys que treballa entre la natura, l’aventura i les persones que hi viuen, i la feina l’ha portat a l’Antàrtida, a Alaska, a l’Himàlaia, a Madagascar o al desert d’Atacama. Ha dirigit <em>Horizonte Norte</em>, <em>La cumbre es el camino</em> i <em>Els herois de Vandellòs</em> (TV3, 2025), premiat als ProDocs, i ha dirigit i presentat <em>La Gran Aventura</em> a La 2.</p>
+        <p class="txt" style="grid-column: 7 / span 6; margin-top: 0"><span class="mono" style="display: block; margin-bottom: 8px">Expedición Polar · Producció</span>La productora des d’on Álvaro Sanz desenvolupa els seus documentals i projectes editorials, i des d’on es presenta aquesta proposta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTE · hielo -->
+  <section style="position: relative; background: #A3C7D2">
+    <div class="wrap" style="padding-top: 72px; padding-bottom: 80px">
+      <div class="mono" style="display: flex; justify-content: space-between; margin-bottom: 18px"><span>Parlem del projecte</span><span>Expedición Polar SL</span></div>
+      <a class="big" href="mailto:hola@expedicionpolar.com" style="display: block; text-decoration: none; font-size: clamp(36px, 5.6vw, 84px); line-height: 0.88; overflow-wrap: anywhere">hola@<span style="padding-left: 14%">expedicion</span><span style="padding-left: 40%">polar.com</span></a>
+    </div>
+  </section>
+
+  <footer style="position: relative; background: #101820; color: #EEEDE7">
+    <div class="wrap" style="padding-top: 40px; padding-bottom: 40px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+        <img src="/img/logo/simbolo.webp" alt="Símbol Expedición Polar" style="width: 110px; height: auto">
+        <div class="mono">© 2026 Expedición Polar SL</div>
+      </div>
+      <div class="credits mono">
+        <span style="color: #A3C7D2">Imatges provisionals · Wikimedia Commons</span>
+        {credits.map((c) => <span><b>{c[0]}</b> · {c[1]}</span>)}
+      </div>
+    </div>
+  </footer>
+</main>
+</Base>
+
+<style>
+  .hora.naranja { background: #FE8D48; color: #101820; }
+  .hora.noche { background: #101820; color: #EEEDE7; }
+  .hora.grafit { background: #1c2630; color: #EEEDE7; }
+  .hora.hielo { background: #A3C7D2; color: #101820; }
+  .hora.noche .hora-nom, .hora.grafit .hora-nom { color: #FE8D48; }
+  .hora.naranja .hora-nom, .hora.hielo .hora-nom { color: #EEEDE7; }
+  .hora.noche .quan, .hora.grafit .quan { color: #A3C7D2; }
+  .mos { display: flex; flex-direction: column; gap: 6px; }
+  .mos-fila { display: flex; gap: 6px; }
+  .mos-fila img { flex: 1 1 0; min-width: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .tres { display: flex; flex-direction: column; gap: 8px; }
+  .tres-fila { display: flex; gap: 8px; }
+  .tres-fila img { min-width: 0; width: 100%; height: clamp(160px, 20vw, 300px); object-fit: cover; }
+  .xifres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+  .xifres-d { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
+  .xifres b { display: block; font-size: clamp(40px, 4.4vw, 68px); line-height: .9; }
+  .xifres .mono { display: block; margin-top: 8px; }
+  .credits { margin-top: 32px; display: flex; flex-direction: column; gap: 6px; text-transform: none; letter-spacing: .02em; opacity: .8; }
+  @media (max-width: 760px) {
+    h1.big { font-size: 19vw !important; line-height: .9 !important; }
+    h1.big span[style*="padding-left"], p.big span[style*="padding-left"], .hora-tit span[style*="padding-left"] { padding-left: 0 !important; }
+    .histories > div { margin-top: 0 !important; }
+    .ficha2 { grid-template-columns: 1fr !important; row-gap: 2px !important; }
+    .ficha2 > .mono { padding-top: 14px !important; }
+    .mos { display: grid; grid-template-columns: 1fr 1fr; }
+    .mos-fila, .tres-fila { display: contents; }
+    .tres { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .tres-fila img { height: auto; aspect-ratio: 4 / 5; }
+    .xifres, .xifres-d { grid-template-columns: 1fr; }
+  }
+</style>
